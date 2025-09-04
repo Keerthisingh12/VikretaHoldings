@@ -1,12 +1,8 @@
-# Overview
+# Vikreta Business Portfolio
 
-This is a full-stack MERN (MongoDB Express React Node.js) business portfolio website for "Vikreta," an Indian MSME holding company based in Bhopal. The application showcases multiple businesses under the Vikreta umbrella with individual business pages, product catalogs, and a comprehensive admin dashboard for content management.
+This is a full-stack business portfolio website for "Vikreta," an Indian MSME holding company based in Bhopal. The application showcases multiple businesses under the Vikreta umbrella with individual business pages, product catalogs, and a comprehensive admin dashboard for content management.
 
 The system features a modern dark theme with elegant design, responsive layouts, and complete CRUD functionality for managing business information and products through a secure admin interface.
-
-# User Preferences
-
-Preferred communication style: Simple, everyday language.
 
 # System Architecture
 
@@ -64,8 +60,6 @@ RESTful endpoints organized by resource:
 - **esbuild**: Fast JavaScript bundler for production builds
 - **tsx**: TypeScript execution environment for development server
 
-## Planned Integrations
-- **PostgreSQL**: Database migration ready through Drizzle configuration
-- **Google Maps API**: Address display and mapping functionality (referenced in requirements)
-- **Image Upload Service**: Product and business image management system
-- **Email Service**: Contact form and notification system
+## Future Enhancements
+- **PostgreSQL Integration**: Database migration ready through Drizzle configuration
+- **Enhanced Features**: Maps integration, image uploads, and contact notifications
