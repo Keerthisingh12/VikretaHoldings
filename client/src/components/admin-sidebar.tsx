@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Building, BarChart3, Package, ShoppingCart, Settings, LogOut } from "lucide-react";
+import { Building, BarChart3, Package, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { authService } from "@/lib/auth";
 
@@ -58,26 +58,6 @@ export function AdminSidebar({ onLogout }: AdminSidebarProps) {
               Products
             </Button>
           </Link>
-          
-          <Button 
-            variant="ghost"
-            className="w-full justify-start text-muted-foreground hover:text-primary"
-            data-testid="sidebar-orders"
-            disabled
-          >
-            <ShoppingCart className="mr-3" size={18} />
-            Orders
-          </Button>
-          
-          <Button 
-            variant="ghost"
-            className="w-full justify-start text-muted-foreground hover:text-primary"
-            data-testid="sidebar-settings"
-            disabled
-          >
-            <Settings className="mr-3" size={18} />
-            Settings
-          </Button>
         </nav>
       </div>
       
