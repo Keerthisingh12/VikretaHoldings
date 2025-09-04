@@ -31,19 +31,26 @@ export const authService = {
 
     try {
       const response = await fetch("/api/auth/verify", {
+        method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,
         },
       });
 
+      console.log("Verify response status:", response.status);
+      console.log("Verify response ok:", response.ok);
+
       if (!response.ok) {
+        console.log("Response not ok, removing token");
         localStorage.removeItem("authToken");
         return null;
       }
 
       const data = await response.json();
+      console.log("Verify response data:", data);
       return data.user;
     } catch (error) {
+      console.error("Verify token error:", error);
       localStorage.removeItem("authToken");
       return null;
     }
