@@ -1,0 +1,45 @@
+Build me a complete deployable MERN stack website for an Indian MSME holding company named “Vikreta” based in Bhopal. 
+
+Requirements:
+1. Main Homepage:
+   - Dark and elegant theme (modern, professional, Indian business context).
+   - Header with company name “Vikreta” and navigation tabs for each business.
+   - Landing section with a short intro about Vikreta (use lorem ipsum text).
+   - Three businesses to display initially:
+       a) Mahek Sarees – Wholesaler of sarees (dummy text, address in Bhopal, dummy images for catalogue).
+       b) Lucky Confectionary – Wholesaler & distributor of confectionary goods (dummy text, dummy catalogue).
+       c) Sonia Enterprises – Beverages wholesaler & distributor (dummy text, dummy catalogue).
+   - Each business should have:
+       - A dedicated page with catalogue (dummy products with images, price, and description).
+       - Contact info, dummy address, Google Maps integration.
+       - Section for about/company info.
+   - Footer with Vikreta contact info, email, and social media links.
+
+2. Admin Dashboard (secured with login):
+   - Admin login system (username/password authentication).
+   - Admin can:
+       - Edit and update business info, catalogues, prices, contact details.
+       - Add new businesses dynamically (new page + link automatically appears in navigation).
+       - Upload product images and details.
+   - Clean dashboard design with sidebar navigation.
+
+3. Technical Stack:
+   - Frontend: React + Tailwind CSS (dark, elegant theme).
+   - Backend: Node.js + Express.
+   - Database: MongoDB for storing business data, products, and admin credentials.
+   - Use JWT authentication for admin login.
+   - REST APIs for CRUD operations (businesses, catalogues, prices).
+   - Google Maps API integration for addresses.
+   - Responsive design (works on mobile and desktop).
+
+4. Deployment:
+   - App should be production-ready and deployable (e.g., on Replit, Render, or Vercel).
+   - Include instructions on how to run locally and deploy.
+
+5. Extra:
+   - Make code clean, modular, and well-commented.
+   - Use dummy data/images where real content is not available (I will replace later).
+   - Prioritize aesthetics (dark, elegant UI) and functionality (admin can manage everything).
+   - Ensure security for admin dashboard (basic auth best practices).
+
+Deliver a full MERN stack project with all these features.
