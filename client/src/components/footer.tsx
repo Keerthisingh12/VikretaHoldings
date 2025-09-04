@@ -41,9 +41,9 @@ export function Footer() {
               {businesses.map((business) => (
                 <li key={business.id}>
                   <Link href={`/business/${business.slug}`}>
-                    <a className="text-muted-foreground hover:text-primary transition-colors" data-testid={`footer-business-${business.slug}`}>
+                    <span className="text-muted-foreground hover:text-primary transition-colors cursor-pointer" data-testid={`footer-business-${business.slug}`}>
                       {business.name}
-                    </a>
+                    </span>
                   </Link>
                 </li>
               ))}

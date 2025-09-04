@@ -20,7 +20,7 @@ const authenticateToken = (req: any, res: any, next: any) => {
     if (err) {
       return res.status(403).json({ message: "Invalid or expired token" });
     }
-    req.user = user;
+    (req as any).user = user;
     next();
   });
 };
@@ -54,7 +54,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/auth/verify", authenticateToken, (req, res) => {
+  app.post("/api/auth/verify", authenticateToken, (req: any, res) => {
     res.json({ user: req.user });
   });
 

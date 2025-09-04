@@ -180,6 +180,8 @@ export class MemStorage implements IStorage {
     const newBusiness: Business = {
       ...business,
       id,
+      imageUrl: business.imageUrl || null,
+      isActive: business.isActive ?? true,
       createdAt: new Date(),
     };
     this.businesses.set(id, newBusiness);
@@ -213,6 +215,8 @@ export class MemStorage implements IStorage {
     const newProduct: Product = {
       ...product,
       id,
+      imageUrl: product.imageUrl || null,
+      isActive: product.isActive ?? true,
       createdAt: new Date(),
     };
     this.products.set(id, newProduct);
