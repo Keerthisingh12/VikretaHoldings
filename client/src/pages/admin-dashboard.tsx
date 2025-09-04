@@ -44,19 +44,11 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     const checkAuth = async () => {
-      console.log("Checking authentication...");
-      const token = localStorage.getItem("authToken");
-      console.log("Token exists:", !!token);
-      
       const user = await authService.verifyToken();
-      console.log("Verify result:", user);
-      
       if (!user) {
-        console.log("No user, redirecting to login");
         setLocation("/admin");
         return;
       }
-      console.log("Authentication successful, setting authenticated to true");
       setIsAuthenticated(true);
     };
     checkAuth();

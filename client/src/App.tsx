@@ -7,6 +7,8 @@ import Home from "@/pages/home";
 import Business from "@/pages/business";
 import AdminLogin from "@/pages/admin-login";
 import AdminDashboard from "@/pages/admin-dashboard";
+import AdminBusinesses from "@/pages/admin-businesses";
+import AdminProducts from "@/pages/admin-products";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -16,6 +18,8 @@ function Router() {
       <Route path="/business/:slug" component={Business} />
       <Route path="/admin" component={AdminLogin} />
       <Route path="/admin/dashboard" component={AdminDashboard} />
+      <Route path="/admin/businesses" component={AdminBusinesses} />
+      <Route path="/admin/products" component={AdminProducts} />
       <Route component={NotFound} />
     </Switch>
   );

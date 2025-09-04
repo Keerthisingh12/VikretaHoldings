@@ -37,28 +37,33 @@ export function AdminSidebar({ onLogout }: AdminSidebarProps) {
             </Button>
           </Link>
           
-          <Button 
-            variant="ghost"
-            className="w-full justify-start text-muted-foreground hover:text-primary"
-            data-testid="sidebar-businesses"
-          >
-            <Building className="mr-3" size={18} />
-            Businesses
-          </Button>
+          <Link href="/admin/businesses">
+            <Button 
+              variant={location === "/admin/businesses" ? "default" : "ghost"}
+              className="w-full justify-start"
+              data-testid="sidebar-businesses"
+            >
+              <Building className="mr-3" size={18} />
+              Businesses
+            </Button>
+          </Link>
           
-          <Button 
-            variant="ghost"
-            className="w-full justify-start text-muted-foreground hover:text-primary"
-            data-testid="sidebar-products"
-          >
-            <Package className="mr-3" size={18} />
-            Products
-          </Button>
+          <Link href="/admin/products">
+            <Button 
+              variant={location === "/admin/products" ? "default" : "ghost"}
+              className="w-full justify-start"
+              data-testid="sidebar-products"
+            >
+              <Package className="mr-3" size={18} />
+              Products
+            </Button>
+          </Link>
           
           <Button 
             variant="ghost"
             className="w-full justify-start text-muted-foreground hover:text-primary"
             data-testid="sidebar-orders"
+            disabled
           >
             <ShoppingCart className="mr-3" size={18} />
             Orders
@@ -68,6 +73,7 @@ export function AdminSidebar({ onLogout }: AdminSidebarProps) {
             variant="ghost"
             className="w-full justify-start text-muted-foreground hover:text-primary"
             data-testid="sidebar-settings"
+            disabled
           >
             <Settings className="mr-3" size={18} />
             Settings
