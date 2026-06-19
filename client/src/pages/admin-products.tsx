@@ -7,11 +7,30 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Package, Plus, Edit, Trash2, Search } from "lucide-react";
+import { Plus, Edit, Trash2, Search } from "lucide-react";
 import { authService } from "@/lib/auth";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -26,6 +45,7 @@ export default function AdminProducts() {
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedBusiness, setSelectedBusiness] = useState<string>("all");
+
   const [formData, setFormData] = useState({
     name: "",
     description: "",
@@ -71,9 +91,10 @@ export default function AdminProducts() {
     mutationFn: (productData: any) => apiRequest("POST", "/api/products", productData),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/products/all"] });
-      // Invalidate specific business products
       if (formData.businessId) {
-        queryClient.invalidateQueries({ queryKey: ["/api/businesses", formData.businessId, "products"] });
+        queryClient.invalidateQueries({
+          queryKey: ["/api/businesses", formData.businessId, "products"],
+        });
       }
       setIsDialogOpen(false);
       resetForm();
@@ -92,8 +113,16 @@ export default function AdminProducts() {
   });
 
   const updateProductMutation = useMutation({
-    mutationFn: ({ id, data }: { id: string; data: any }) => 
-      apiRequest("PUT", `/api/products/${id}`, data),
+    mutationFn: ({ id, data }: { id: string; data: any }) => {
+      const finalData = {
+        ...data,
+        imageUrl:
+          (data.imageUrl && data.imageUrl.trim() !== "")
+            ? data.imageUrl
+            : editingProduct?.imageUrl || "",
+      };
+      return apiRequest("PUT", `/api/products/${id}`, finalData);
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/products/all"] });
       setIsDialogOpen(false);
@@ -148,20 +177,28 @@ export default function AdminProducts() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
-    const productData = {
+
+    const productDataBase = {
       ...formData,
-      price: parseInt(formData.price) * 100, // Convert to paise
+      price: parseInt(formData.price || "0") * 100,
       isActive: true,
     };
-    
+
     if (editingProduct) {
+      const productData = {
+        ...productDataBase,
+        imageUrl:
+          formData.imageUrl && formData.imageUrl.trim() !== ""
+            ? formData.imageUrl
+            : editingProduct.imageUrl || "",
+      };
+
       updateProductMutation.mutate({
         id: editingProduct.id,
-        data: productData
+        data: productData,
       });
     } else {
-      createProductMutation.mutate(productData);
+      createProductMutation.mutate(productDataBase);
     }
   };
 
@@ -170,7 +207,7 @@ export default function AdminProducts() {
     setFormData({
       name: product.name,
       description: product.description,
-      price: (product.price / 100).toString(), // Convert from paise
+      price: (product.price / 100).toString(),
       category: product.category,
       businessId: product.businessId,
       imageUrl: product.imageUrl || "",
@@ -185,19 +222,21 @@ export default function AdminProducts() {
   };
 
   const getBusinessName = (businessId: string) => {
-    const business = businesses.find(b => b.id === businessId);
+    const business = businesses.find((b) => b.id === businessId);
     return business?.name || "Unknown Business";
   };
 
-  const filteredProducts = allProducts.filter(product => {
-    const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         product.category.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesBusiness = selectedBusiness === "all" || product.businessId === selectedBusiness;
+  const filteredProducts = allProducts.filter((product) => {
+    const matchesSearch =
+      product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      product.category.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesBusiness =
+      selectedBusiness === "all" || product.businessId === selectedBusiness;
     return matchesSearch && matchesBusiness;
   });
 
   const formatPrice = (priceInPaise: number) => {
-    return `₹${(priceInPaise / 100).toLocaleString('en-IN')}`;
+    return `₹${(priceInPaise / 100).toLocaleString("en-IN")}`;
   };
 
   if (!isAuthenticated) {
@@ -211,22 +250,31 @@ export default function AdminProducts() {
   return (
     <div className="flex h-screen bg-background">
       <AdminSidebar onLogout={handleLogout} />
-      
+
       <div className="flex-1 flex flex-col overflow-hidden">
         <header className="bg-card border-b border-border px-6 py-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold text-foreground" data-testid="products-title">
+            <h2
+              className="text-2xl font-bold text-foreground"
+              data-testid="products-title"
+            >
               Product Management
             </h2>
-            <Dialog open={isDialogOpen} onOpenChange={(open) => {
-              setIsDialogOpen(open);
-              if (!open) {
-                setEditingProduct(null);
-                resetForm();
-              }
-            }}>
+            <Dialog
+              open={isDialogOpen}
+              onOpenChange={(open) => {
+                setIsDialogOpen(open);
+                if (!open) {
+                  setEditingProduct(null);
+                  resetForm();
+                }
+              }}
+            >
               <DialogTrigger asChild>
-                <Button className="bg-primary text-primary-foreground hover:bg-primary/90" data-testid="add-product-btn">
+                <Button
+                  className="bg-primary text-primary-foreground hover:bg-primary/90"
+                  data-testid="add-product-btn"
+                >
                   <Plus className="mr-2" size={16} />
                   Add Product
                 </Button>
@@ -244,7 +292,9 @@ export default function AdminProducts() {
                       <Input
                         id="name"
                         value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        onChange={(e) =>
+                          setFormData({ ...formData, name: e.target.value })
+                        }
                         required
                         data-testid="product-name-input"
                       />
@@ -254,24 +304,31 @@ export default function AdminProducts() {
                       <Input
                         id="category"
                         value={formData.category}
-                        onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                        onChange={(e) =>
+                          setFormData({ ...formData, category: e.target.value })
+                        }
                         required
                         data-testid="product-category-input"
                       />
                     </div>
                   </div>
-                  
+
                   <div>
                     <Label htmlFor="description">Description</Label>
                     <Textarea
                       id="description"
                       value={formData.description}
-                      onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          description: e.target.value,
+                        })
+                      }
                       required
                       data-testid="product-description-input"
                     />
                   </div>
-                  
+
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <Label htmlFor="price">Price (₹)</Label>
@@ -281,14 +338,21 @@ export default function AdminProducts() {
                         min="0"
                         step="0.01"
                         value={formData.price}
-                        onChange={(e) => setFormData({ ...formData, price: e.target.value })}
+                        onChange={(e) =>
+                          setFormData({ ...formData, price: e.target.value })
+                        }
                         required
                         data-testid="product-price-input"
                       />
                     </div>
                     <div>
                       <Label htmlFor="business">Business</Label>
-                      <Select value={formData.businessId} onValueChange={(value) => setFormData({ ...formData, businessId: value })}>
+                      <Select
+                        value={formData.businessId}
+                        onValueChange={(value) =>
+                          setFormData({ ...formData, businessId: value })
+                        }
+                      >
                         <SelectTrigger data-testid="product-business-select">
                           <SelectValue placeholder="Select business" />
                         </SelectTrigger>
@@ -302,31 +366,75 @@ export default function AdminProducts() {
                       </Select>
                     </div>
                   </div>
-                  
+
                   <div>
-                    <Label htmlFor="imageUrl">Image URL (Optional)</Label>
-                    <Input
-                      id="imageUrl"
-                      type="url"
-                      value={formData.imageUrl}
-                      onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
-                      data-testid="product-image-input"
+                    <Label>Product Image</Label>
+
+                    {(formData.imageUrl || editingProduct?.imageUrl) && (
+                      <img
+                        src={formData.imageUrl || editingProduct?.imageUrl || ""}
+                        alt="Preview"
+                        className="w-24 h-24 rounded object-cover mb-2 border"
+                      />
+                    )}
+
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+
+                        const formDataUpload = new FormData();
+                        formDataUpload.append("image", file);
+
+                        const res = await fetch(
+                          "http://localhost:5000/api/upload",
+                          {
+                            method: "POST",
+                            body: formDataUpload,
+                          },
+                        );
+
+                        const data = await res.json();
+
+                        setFormData((prev) => ({
+                          ...prev,
+                          imageUrl: data.url,
+                        }));
+
+                        toast({
+                          title: "Image uploaded",
+                          description: "Product image uploaded successfully.",
+                        });
+                      }}
                     />
                   </div>
-                  
+
                   <div className="flex justify-end space-x-4">
-                    <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => setIsDialogOpen(false)}
+                    >
                       Cancel
                     </Button>
-                    <Button 
-                      type="submit" 
-                      disabled={createProductMutation.isPending || updateProductMutation.isPending}
+                    <Button
+                      type="submit"
+                      disabled={
+                        createProductMutation.isPending ||
+                        updateProductMutation.isPending
+                      }
                       data-testid="create-product-submit"
                     >
-                      {createProductMutation.isPending || updateProductMutation.isPending 
-                        ? (editingProduct ? "Updating..." : "Creating...") 
-                        : (editingProduct ? "Update Product" : "Create Product")
-                      }
+                      {createProductMutation.isPending ||
+                      updateProductMutation.isPending
+                        ? editingProduct
+                          ? "Updating..."
+                          : "Creating..."
+                        : editingProduct
+                        ? "Update Product"
+                        : "Create Product"}
                     </Button>
                   </div>
                 </form>
@@ -341,7 +449,10 @@ export default function AdminProducts() {
               <CardTitle className="flex items-center justify-between">
                 <span>All Products</span>
                 <div className="flex items-center space-x-3">
-                  <Select value={selectedBusiness} onValueChange={setSelectedBusiness}>
+                  <Select
+                    value={selectedBusiness}
+                    onValueChange={setSelectedBusiness}
+                  >
                     <SelectTrigger className="w-48">
                       <SelectValue placeholder="Filter by business" />
                     </SelectTrigger>
@@ -355,9 +466,12 @@ export default function AdminProducts() {
                     </SelectContent>
                   </Select>
                   <div className="relative">
-                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground" size={16} />
-                    <Input 
-                      placeholder="Search products..." 
+                    <Search
+                      className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground"
+                      size={16}
+                    />
+                    <Input
+                      placeholder="Search products..."
                       className="w-64 pl-10"
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
@@ -386,30 +500,44 @@ export default function AdminProducts() {
                   </TableHeader>
                   <TableBody>
                     {filteredProducts.map((product) => (
-                      <TableRow key={product.id} data-testid={`product-row-${product.id}`}>
+                      <TableRow
+                        key={product.id}
+                        data-testid={`product-row-${product.id}`}
+                      >
                         <TableCell>
                           <div className="flex items-center">
-                            <img 
-                              src={product.imageUrl || "https://images.unsplash.com/photo-1586706811890-81ad4509abf7?auto=format&fit=crop&w=60&h=60"} 
+                            <img
+                              src={
+                                product.imageUrl ||
+                                "https://images.unsplash.com/photo-1586706811890-81ad4509abf7?auto=format&fit=crop&w=60&h=60"
+                              }
                               alt={product.name}
                               className="w-12 h-12 rounded object-cover mr-3"
                             />
                             <div>
-                              <p className="font-medium text-foreground">{product.name}</p>
-                              <p className="text-sm text-muted-foreground">{product.description.substring(0, 50)}...</p>
+                              <p className="font-medium text-foreground">
+                                {product.name}
+                              </p>
+                              <p className="text-sm text-muted-foreground">
+                                {product.description.substring(0, 50)}...
+                              </p>
                             </div>
                           </div>
                         </TableCell>
                         <TableCell className="text-muted-foreground">
                           {getBusinessName(product.businessId)}
                         </TableCell>
-                        <TableCell className="text-muted-foreground">{product.category}</TableCell>
+                        <TableCell className="text-muted-foreground">
+                          {product.category}
+                        </TableCell>
                         <TableCell className="font-semibold">
                           {formatPrice(product.price)}
                         </TableCell>
                         <TableCell>
-                          <Badge 
-                            variant={product.isActive ? "default" : "secondary"}
+                          <Badge
+                            variant={
+                              product.isActive ? "default" : "secondary"
+                            }
                             data-testid={`product-status-${product.id}`}
                           >
                             {product.isActive ? "Active" : "Inactive"}
@@ -417,16 +545,16 @@ export default function AdminProducts() {
                         </TableCell>
                         <TableCell>
                           <div className="flex items-center space-x-2">
-                            <Button 
-                              size="sm" 
+                            <Button
+                              size="sm"
                               variant="ghost"
                               onClick={() => handleEdit(product)}
                               data-testid={`edit-product-${product.id}`}
                             >
                               <Edit size={16} />
                             </Button>
-                            <Button 
-                              size="sm" 
+                            <Button
+                              size="sm"
                               variant="ghost"
                               onClick={() => handleDelete(product.id)}
                               className="text-destructive hover:text-destructive/80"

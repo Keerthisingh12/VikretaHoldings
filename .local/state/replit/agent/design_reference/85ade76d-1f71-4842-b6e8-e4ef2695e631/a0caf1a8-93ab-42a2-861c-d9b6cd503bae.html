@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vikreta - MSME Holding Company</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    borderRadius: {
+                        lg: "var(--radius)",
+                        md: "calc(var(--radius) - 2px)",
+                        sm: "calc(var(--radius) - 4px)",
+                    },
+                    colors: {
+                        background: "var(--background)",
+                        foreground: "var(--foreground)",
+                        card: {
+                            DEFAULT: "var(--card)",
+                            foreground: "var(--card-foreground)",
+                        },
+                        primary: {
+                            DEFAULT: "var(--primary)",
+                            foreground: "var(--primary-foreground)",
+                        },
+                        secondary: {
+                            DEFAULT: "var(--secondary)",
+                            foreground: "var(--secondary-foreground)",
+                        },
+                        muted: {
+                            DEFAULT: "var(--muted)",
+                            foreground: "var(--muted-foreground)",
+                        },
+                        accent: {
+                            DEFAULT: "var(--accent)",
+                            foreground: "var(--accent-foreground)",
+                        },
+                        border: "var(--border)",
+                        input: "var(--input)",
+                        ring: "var(--ring)",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "system-ui", "sans-serif"],
+                    }
+                },
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --background: hsl(222 84% 5%);
+            --foreground: hsl(210 40% 96%);
+            --card: hsl(217 33% 10%);
+            --card-foreground: hsl(210 40% 96%);
+            --primary: hsl(33 90% 45%);
+            --primary-foreground: hsl(222 84% 5%);
+            --secondary: hsl(43 96% 56%);
+            --secondary-foreground: hsl(222 84% 5%);
+            --muted: hsl(215 28% 17%);
+            --muted-foreground: hsl(217 10% 65%);
+            --accent: hsl(33 90% 45%);
+            --accent-foreground: hsl(210 40% 96%);
+            --border: hsl(217 33% 17%);
+            --input: hsl(217 33% 17%);
+            --ring: hsl(33 90% 45%);
+            --radius: 8px;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+        }
+        
+        .gradient-gold {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground min-h-screen">
+    
+    <!-- HOMEPAGE VIEW -->
+    <div id="homepage-view" class="min-h-screen">
+        <!-- @COMPONENT: Header -->
+        <header class="sticky top-0 z-50 bg-card/95 backdrop-blur-sm border-b border-border">
+            <div class="container mx-auto px-4 py-4">
+                <nav class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-10 h-10 rounded-full gradient-gold flex items-center justify-center">
+                            <i class="fas fa-building text-background font-bold"></i>
+                        </div>
+                        <h1 class="text-2xl font-bold text-primary">Vikreta</h1>
+                    </div>
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#" class="text-foreground hover:text-primary transition-colors" data-event="click:navigateHome">Home</a>
+                        <a href="#" class="text-muted-foreground hover:text-primary transition-colors" data-event="click:navigateBusiness" data-business="mahek-sarees">Mahek Sarees</a>
+                        <a href="#" class="text-muted-foreground hover:text-primary transition-colors" data-event="click:navigateBusiness" data-business="lucky-confectionary">Lucky Confectionary</a>
+                        <a href="#" class="text-muted-foreground hover:text-primary transition-colors" data-event="click:navigateBusiness" data-business="sonia-enterprises">Sonia Enterprises</a>
+                        <button class="bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 transition-colors" data-event="click:showAdminLogin">
+                            <i class="fas fa-user-shield mr-2"></i>Admin
+                        </button>
+                    </div>
+                    <button class="md:hidden text-foreground" data-event="click:toggleMobileMenu">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </nav>
+            </div>
+        </header>
+        <!-- @END_COMPONENT: Header -->
+
+        <!-- @COMPONENT: Hero Section -->
+        <section class="relative overflow-hidden">
+            <!-- Modern office building backdrop -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080" alt="Modern office building" class="w-full h-full object-cover opacity-20"/>
+                <div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"></div>
+            </div>
+            <div class="relative z-10 container mx-auto px-4 py-24 md:py-32">
+                <div class="max-w-4xl">
+                    <h2 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                        Empowering <span class="text-primary">MSME</span> Excellence
+                    </h2>
+                    <p class="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-primary text-primary-foreground px-8 py-4 rounded-lg hover:bg-primary/90 transition-colors font-semibold" data-event="click:scrollToBusinesses">
+                            Explore Our Businesses
+                        </button>
+                        <button class="border border-border text-foreground px-8 py-4 rounded-lg hover:bg-muted/50 transition-colors font-semibold">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: Hero Section -->
+
+        <!-- @COMPONENT: Stats Section -->
+        <section class="py-16 bg-card">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-primary mb-2">15+</div>
+                        <div class="text-muted-foreground">Years of Excellence</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-primary mb-2">3</div>
+                        <div class="text-muted-foreground">Business Verticals</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-primary mb-2">500+</div>
+                        <div class="text-muted-foreground">Happy Clients</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-primary mb-2">₹50L+</div>
+                        <div class="text-muted-foreground">Annual Revenue</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: Stats Section -->
+
+        <!-- @COMPONENT: Businesses Section -->
+        <section class="py-20" id="businesses">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl md:text-5xl font-bold mb-6">Our Business Portfolio</h3>
+                    <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                        Discover our diverse range of businesses serving customers across Madhya Pradesh and beyond.
+                    </p>
+                </div>
+                
+                <!-- @MAP: businesses.map(business => ( -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Mahek Sarees -->
+                    <div class="group bg-card rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300 border border-border hover:border-primary/50">
+                        <!-- Collection of traditional Indian sarees displayed elegantly -->
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Traditional Indian sarees collection" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <i class="fas fa-tshirt text-primary text-xl mr-3"></i>
+                                <h4 class="text-2xl font-bold">Mahek Sarees</h4>
+                            </div>
+                            <p class="text-muted-foreground mb-4">
+                                Premium wholesaler of traditional and contemporary sarees. Serving retailers across Central India with authentic designs and competitive pricing.
+                            </p>
+                            <div class="flex items-center text-sm text-muted-foreground mb-4">
+                                <i class="fas fa-map-marker-alt mr-2"></i>
+                                <span data-bind="business.address">MP Nagar, Bhopal</span>
+                            </div>
+                            <button class="w-full bg-primary text-primary-foreground py-3 rounded-lg hover:bg-primary/90 transition-colors font-semibold" data-event="click:viewBusiness" data-business="mahek-sarees">
+                                View Catalogue
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lucky Confectionary -->
+                    <div class="group bg-card rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300 border border-border hover:border-primary/50">
+                        <!-- Assorted confectionary products and sweets displayed attractively -->
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Assorted confectionary products and sweets" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <i class="fas fa-candy-cane text-primary text-xl mr-3"></i>
+                                <h4 class="text-2xl font-bold">Lucky Confectionary</h4>
+                            </div>
+                            <p class="text-muted-foreground mb-4">
+                                Leading distributor of confectionary goods, sweets, and snacks. Quality products from trusted brands delivered across Madhya Pradesh.
+                            </p>
+                            <div class="flex items-center text-sm text-muted-foreground mb-4">
+                                <i class="fas fa-map-marker-alt mr-2"></i>
+                                <span data-bind="business.address">Hamidia Road, Bhopal</span>
+                            </div>
+                            <button class="w-full bg-primary text-primary-foreground py-3 rounded-lg hover:bg-primary/90 transition-colors font-semibold" data-event="click:viewBusiness" data-business="lucky-confectionary">
+                                View Products
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sonia Enterprises -->
+                    <div class="group bg-card rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300 border border-border hover:border-primary/50">
+                        <!-- Various beverage bottles arranged in an appealing display -->
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Various beverage bottles in attractive display" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"/>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <i class="fas fa-wine-bottle text-primary text-xl mr-3"></i>
+                                <h4 class="text-2xl font-bold">Sonia Enterprises</h4>
+                            </div>
+                            <p class="text-muted-foreground mb-4">
+                                Comprehensive beverages wholesaler and distributor. From soft drinks to health beverages, serving the growing demand across Central India.
+                            </p>
+                            <div class="flex items-center text-sm text-muted-foreground mb-4">
+                                <i class="fas fa-map-marker-alt mr-2"></i>
+                                <span data-bind="business.address">Kolar Road, Bhopal</span>
+                            </div>
+                            <button class="w-full bg-primary text-primary-foreground py-3 rounded-lg hover:bg-primary/90 transition-colors font-semibold" data-event="click:viewBusiness" data-business="sonia-enterprises">
+                                View Range
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </section>
+        <!-- @END_COMPONENT: Businesses Section -->
+
+        <!-- @COMPONENT: Footer -->
+        <footer class="bg-card border-t border-border py-12">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-4">
+                            <div class="w-8 h-8 rounded-full gradient-gold flex items-center justify-center">
+                                <i class="fas fa-building text-background"></i>
+                            </div>
+                            <h5 class="text-xl font-bold text-primary">Vikreta</h5>
+                        </div>
+                        <p class="text-muted-foreground mb-4">
+                            Leading MSME holding company based in Bhopal, empowering businesses across multiple verticals.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-muted-foreground hover:text-primary transition-colors">
+                                <i class="fab fa-facebook text-xl"></i>
+                            </a>
+                            <a href="#" class="text-muted-foreground hover:text-primary transition-colors">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="text-muted-foreground hover:text-primary transition-colors">
+                                <i class="fab fa-linkedin text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div>
+                        <h6 class="font-semibold mb-4 text-foreground">Our Businesses</h6>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Mahek Sarees</a></li>
+                            <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Lucky Confectionary</a></li>
+                            <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Sonia Enterprises</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h6 class="font-semibold mb-4 text-foreground">Quick Links</h6>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">About Us</a></li>
+                            <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Contact</a></li>
+                            <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Careers</a></li>
+                            <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h6 class="font-semibold mb-4 text-foreground">Contact Info</h6>
+                        <div class="space-y-2 text-muted-foreground">
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope mr-2"></i>
+                                <span data-bind="company.email">info@vikreta.com</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone mr-2"></i>
+                                <span data-bind="company.phone">+91 9876543210</span>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt mr-2 mt-1"></i>
+                                <span data-bind="company.address">MP Nagar Zone-I, Bhopal, Madhya Pradesh 462011</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-t border-border mt-8 pt-8 text-center text-muted-foreground">
+                    <p>&copy; 2024 Vikreta. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+        <!-- @END_COMPONENT: Footer -->
+    </div>
+
+    <!-- BUSINESS PAGE VIEW (Hidden by default) -->
+    <div id="business-view" class="hidden min-h-screen">
+        <!-- @COMPONENT: Business Header -->
+        <header class="sticky top-0 z-50 bg-card/95 backdrop-blur-sm border-b border-border">
+            <div class="container mx-auto px-4 py-4">
+                <nav class="flex items-center justify-between">
+                    <button class="flex items-center space-x-2 text-muted-foreground hover:text-primary transition-colors" data-event="click:goBack">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back to Home</span>
+                    </button>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 rounded-full gradient-gold flex items-center justify-center">
+                            <i class="fas fa-building text-background"></i>
+                        </div>
+                        <h1 class="text-xl font-bold text-primary">Vikreta</h1>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <!-- @END_COMPONENT: Business Header -->
+
+        <!-- @COMPONENT: Business Hero -->
+        <section class="py-16 bg-card">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-tshirt text-primary text-3xl mr-4" data-bind="business.icon"></i>
+                            <h2 class="text-4xl font-bold" data-bind="business.name">Mahek Sarees</h2>
+                        </div>
+                        <p class="text-xl text-muted-foreground mb-6" data-bind="business.description">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-primary mr-3"></i>
+                                <span data-bind="business.address">MP Nagar, Bhopal</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone text-primary mr-3"></i>
+                                <span data-bind="business.phone">+91 9876543210</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-primary mr-3"></i>
+                                <span data-bind="business.email">info@maheksarees.com</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-clock text-primary mr-3"></i>
+                                <span>9:00 AM - 7:00 PM</span>
+                            </div>
+                        </div>
+                        <button class="bg-primary text-primary-foreground px-6 py-3 rounded-lg hover:bg-primary/90 transition-colors">
+                            <i class="fas fa-phone mr-2"></i>
+                            Contact Us
+                        </button>
+                    </div>
+                    <div class="lg:pl-8">
+                        <!-- Elegant showcase of traditional sarees in a store setting -->
+                        <img src="https://pixabay.com/get/gfd32ae11c0ad172af2e46ea9f398c3b87673149a366c0b6ea1d8a9cfd429d632af5bba2b095d6b29e11fa19a017c698d7a493ff26ce57cfe8147b6173fef1d23_1280.jpg" alt="Elegant showcase of traditional sarees" class="rounded-xl shadow-2xl w-full"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: Business Hero -->
+
+        <!-- @COMPONENT: Product Catalogue -->
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold mb-4">Our Products</h3>
+                    <p class="text-muted-foreground max-w-2xl mx-auto">Explore our extensive collection of premium products</p>
+                </div>
+
+                <!-- Product Categories Filter -->
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button class="bg-primary text-primary-foreground px-6 py-2 rounded-full font-medium" data-filter="all">All Products</button>
+                    <button class="bg-muted text-muted-foreground px-6 py-2 rounded-full hover:bg-primary hover:text-primary-foreground transition-colors" data-filter="silk">Silk Sarees</button>
+                    <button class="bg-muted text-muted-foreground px-6 py-2 rounded-full hover:bg-primary hover:text-primary-foreground transition-colors" data-filter="cotton">Cotton Sarees</button>
+                    <button class="bg-muted text-muted-foreground px-6 py-2 rounded-full hover:bg-primary hover:text-primary-foreground transition-colors" data-filter="designer">Designer Collection</button>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- @MAP: products.map(product => ( -->
+                    
+                    <!-- Product 1 -->
+                    <div class="bg-card rounded-lg overflow-hidden hover:shadow-xl transition-shadow border border-border" data-category="silk">
+                        <!-- Beautiful red silk saree with intricate golden embroidery -->
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://pixabay.com/get/g2bd412136f2b3a012b6c11ecb92f246e0fe0c15e199da69272f9be25e54cd3d7cf7e11cb56b7ca708d7a9a6cd6031455d820ad494faf93ad59d7a326470cbdbd_1280.jpg" alt="Beautiful red silk saree with golden embroidery" class="w-full h-full object-cover hover:scale-105 transition-transform"/>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-semibold mb-2" data-bind="product.name">Premium Silk Saree</h4>
+                            <p class="text-sm text-muted-foreground mb-3" data-bind="product.description">Elegant red silk with golden embroidery</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-lg font-bold text-primary" data-bind="product.price">₹8,500</span>
+                                <button class="bg-primary text-primary-foreground px-3 py-1 rounded text-sm hover:bg-primary/90 transition-colors">
+                                    Enquire
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="bg-card rounded-lg overflow-hidden hover:shadow-xl transition-shadow border border-border" data-category="cotton">
+                        <!-- Traditional cotton saree with colorful printed patterns -->
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://pixabay.com/get/ge0542dbfceda12f135c76815169a52edbd4d4d5e65a67a93a11a4cae6cabbf1fc3f18ed9db2294dfadffc0e2e37cb881a7d7efc3988db29a7ad977323c394364_1280.jpg" alt="Traditional cotton saree with colorful printed patterns" class="w-full h-full object-cover hover:scale-105 transition-transform"/>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-semibold mb-2" data-bind="product.name">Cotton Print Saree</h4>
+                            <p class="text-sm text-muted-foreground mb-3" data-bind="product.description">Comfortable cotton with vibrant prints</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-lg font-bold text-primary" data-bind="product.price">₹1,200</span>
+                                <button class="bg-primary text-primary-foreground px-3 py-1 rounded text-sm hover:bg-primary/90 transition-colors">
+                                    Enquire
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="bg-card rounded-lg overflow-hidden hover:shadow-xl transition-shadow border border-border" data-category="designer">
+                        <!-- Luxurious designer saree with modern cuts and embellishments -->
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://pixabay.com/get/gb093de247f3e4f1735cee49d0c379354f5e52272e0f82748307da75cdf4087102ae47983e8f614b0cedcc5dc39c71c0e6b207fa33edd05780b3c8daeb7424906_1280.jpg" alt="Luxurious designer saree with modern embellishments" class="w-full h-full object-cover hover:scale-105 transition-transform"/>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-semibold mb-2" data-bind="product.name">Designer Collection</h4>
+                            <p class="text-sm text-muted-foreground mb-3" data-bind="product.description">Modern designer saree with unique cuts</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-lg font-bold text-primary" data-bind="product.price">₹15,000</span>
+                                <button class="bg-primary text-primary-foreground px-3 py-1 rounded text-sm hover:bg-primary/90 transition-colors">
+                                    Enquire
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="bg-card rounded-lg overflow-hidden hover:shadow-xl transition-shadow border border-border" data-category="silk">
+                        <!-- Golden silk saree with traditional Indian motifs -->
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://pixabay.com/get/gb370ac98f0442637188d69715d89a3c435158e1dd8bb719070341485815904b86f9890ca08fb1b1d3c91c9eb3aeeab8a958df63b29d1c3470be4f85be7034ecd_1280.jpg" alt="Golden silk saree with traditional Indian motifs" class="w-full h-full object-cover hover:scale-105 transition-transform"/>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-semibold mb-2" data-bind="product.name">Traditional Gold Silk</h4>
+                            <p class="text-sm text-muted-foreground mb-3" data-bind="product.description">Classic golden silk with traditional motifs</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-lg font-bold text-primary" data-bind="product.price">₹12,000</span>
+                                <button class="bg-primary text-primary-foreground px-3 py-1 rounded text-sm hover:bg-primary/90 transition-colors">
+                                    Enquire
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 5 -->
+                    <div class="bg-card rounded-lg overflow-hidden hover:shadow-xl transition-shadow border border-border" data-category="cotton">
+                        <!-- Handwoven cotton saree with ethnic border designs -->
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://pixabay.com/get/g35c2814c2370698e2c24ffecc34a4435129f496dca47f404df453b8a1e38f4642cfd129bb2e97d48c9eefd310818c28e9857648ed1c66a0b4544198e76e62b81_1280.jpg" alt="Handwoven cotton saree with ethnic border designs" class="w-full h-full object-cover hover:scale-105 transition-transform"/>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-semibold mb-2" data-bind="product.name">Handwoven Cotton</h4>
+                            <p class="text-sm text-muted-foreground mb-3" data-bind="product.description">Artisan handwoven with ethnic borders</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-lg font-bold text-primary" data-bind="product.price">₹2,800</span>
+                                <button class="bg-primary text-primary-foreground px-3 py-1 rounded text-sm hover:bg-primary/90 transition-colors">
+                                    Enquire
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 6 -->
+                    <div class="bg-card rounded-lg overflow-hidden hover:shadow-xl transition-shadow border border-border" data-category="designer">
+                        <!-- Contemporary fusion saree blending traditional and modern styles -->
+                        <div class="aspect-square overflow-hidden">
+                            <img src="https://pixabay.com/get/gdaf0536744210f3b4a67a26ea14264ce5d2e3012bf1f455be770ec4803ddae67038a054bae344f2b9f9ed3827576e75d58efc585b208a3da187423b9b91d53fc_1280.jpg" alt="Contemporary fusion saree blending traditional and modern styles" class="w-full h-full object-cover hover:scale-105 transition-transform"/>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-semibold mb-2" data-bind="product.name">Fusion Collection</h4>
+                            <p class="text-sm text-muted-foreground mb-3" data-bind="product.description">Modern fusion of traditional and contemporary</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-lg font-bold text-primary" data-bind="product.price">₹18,500</span>
+                                <button class="bg-primary text-primary-foreground px-3 py-1 rounded text-sm hover:bg-primary/90 transition-colors">
+                                    Enquire
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: Product Catalogue -->
+
+        <!-- @COMPONENT: Google Maps Section -->
+        <section class="py-16 bg-card">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-3xl font-bold mb-6">Visit Our Store</h3>
+                        <p class="text-muted-foreground mb-6">
+                            Come and explore our extensive collection at our showroom. Our experienced team will help you find the perfect products for your needs.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-primary mr-3 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold mb-1">Address</h4>
+                                    <p class="text-muted-foreground" data-bind="business.fullAddress">Shop No. 15, MP Nagar Zone-I, Near DB Mall, Bhopal, Madhya Pradesh 462011</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone text-primary mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold mb-1">Phone</h4>
+                                    <p class="text-muted-foreground" data-bind="business.phone">+91 9876543210</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-clock text-primary mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold mb-1">Hours</h4>
+                                    <p class="text-muted-foreground">Monday - Saturday: 9:00 AM - 7:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="bg-muted rounded-xl h-96 flex items-center justify-center">
+                            <!-- @FUNCTIONALITY: Integrate Google Maps API to show business location -->
+                            <div class="text-center text-muted-foreground">
+                                <i class="fas fa-map text-6xl mb-4"></i>
+                                <p class="text-lg">Google Maps Integration</p>
+                                <p class="text-sm">Interactive map will be loaded here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: Google Maps Section -->
+    </div>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="admin-login-modal" class="hidden fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center">
+        <!-- @COMPONENT: Admin Login -->
+        <div class="bg-card rounded-xl p-8 w-full max-w-md mx-4 border border-border">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 rounded-full gradient-gold flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-user-shield text-background text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Admin Login</h3>
+                <p class="text-muted-foreground">Access the admin dashboard</p>
+            </div>
+            <form class="space-y-4" data-event="submit:handleAdminLogin">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Username</label>
+                    <input type="text" class="w-full bg-input border border-border rounded-lg px-4 py-2 text-foreground focus:ring-2 focus:ring-ring focus:border-transparent" placeholder="Enter username" required />
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Password</label>
+                    <input type="password" class="w-full bg-input border border-border rounded-lg px-4 py-2 text-foreground focus:ring-2 focus:ring-ring focus:border-transparent" placeholder="Enter password" required />
+                </div>
+                <button type="submit" class="w-full bg-primary text-primary-foreground py-2 rounded-lg hover:bg-primary/90 transition-colors font-semibold">
+                    Login
+                </button>
+            </form>
+            <button class="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors" data-event="click:closeAdminModal">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        <!-- @END_COMPONENT: Admin Login -->
+    </div>
+
+    <!-- ADMIN DASHBOARD (Hidden by default) -->
+    <div id="admin-dashboard" class="hidden min-h-screen">
+        <!-- @COMPONENT: Admin Dashboard -->
+        <div class="flex h-screen bg-background">
+            <!-- Sidebar -->
+            <div class="w-64 bg-card border-r border-border">
+                <div class="p-6">
+                    <div class="flex items-center space-x-2 mb-8">
+                        <div class="w-8 h-8 rounded-full gradient-gold flex items-center justify-center">
+                            <i class="fas fa-building text-background"></i>
+                        </div>
+                        <h1 class="text-xl font-bold text-primary">Vikreta Admin</h1>
+                    </div>
+                    <nav class="space-y-2">
+                        <a href="#" class="flex items-center space-x-3 px-4 py-2 bg-primary/20 text-primary rounded-lg" data-event="click:showDashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                        <a href="#" class="flex items-center space-x-3 px-4 py-2 text-muted-foreground hover:text-primary hover:bg-muted/50 rounded-lg transition-colors" data-event="click:showBusinesses">
+                            <i class="fas fa-building"></i>
+                            <span>Businesses</span>
+                        </a>
+                        <a href="#" class="flex items-center space-x-3 px-4 py-2 text-muted-foreground hover:text-primary hover:bg-muted/50 rounded-lg transition-colors" data-event="click:showProducts">
+                            <i class="fas fa-box"></i>
+                            <span>Products</span>
+                        </a>
+                        <a href="#" class="flex items-center space-x-3 px-4 py-2 text-muted-foreground hover:text-primary hover:bg-muted/50 rounded-lg transition-colors" data-event="click:showOrders">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Orders</span>
+                        </a>
+                        <a href="#" class="flex items-center space-x-3 px-4 py-2 text-muted-foreground hover:text-primary hover:bg-muted/50 rounded-lg transition-colors" data-event="click:showSettings">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </nav>
+                </div>
+                <div class="absolute bottom-6 left-6 right-6">
+                    <button class="flex items-center space-x-3 px-4 py-2 text-muted-foreground hover:text-destructive transition-colors w-full" data-event="click:adminLogout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="flex-1 flex flex-col overflow-hidden">
+                <!-- Header -->
+                <header class="bg-card border-b border-border px-6 py-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-2xl font-bold text-foreground">Dashboard</h2>
+                        <div class="flex items-center space-x-4">
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors" data-event="click:addNewBusiness">
+                                <i class="fas fa-plus mr-2"></i>
+                                Add Business
+                            </button>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+                                    <i class="fas fa-user text-primary-foreground"></i>
+                                </div>
+                                <span class="text-foreground font-medium">Admin</span>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Dashboard Content -->
+                <main class="flex-1 p-6 overflow-y-auto">
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-card rounded-lg p-6 border border-border">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mr-4">
+                                    <i class="fas fa-building text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-muted-foreground text-sm">Total Businesses</p>
+                                    <p class="text-2xl font-bold text-foreground" data-bind="stats.totalBusinesses">3</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-card rounded-lg p-6 border border-border">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center mr-4">
+                                    <i class="fas fa-box text-secondary text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-muted-foreground text-sm">Total Products</p>
+                                    <p class="text-2xl font-bold text-foreground" data-bind="stats.totalProducts">127</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-card rounded-lg p-6 border border-border">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center mr-4">
+                                    <i class="fas fa-users text-accent text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-muted-foreground text-sm">Active Clients</p>
+                                    <p class="text-2xl font-bold text-foreground" data-bind="stats.activeClients">45</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-card rounded-lg p-6 border border-border">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mr-4">
+                                    <i class="fas fa-chart-line text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-muted-foreground text-sm">Monthly Revenue</p>
+                                    <p class="text-2xl font-bold text-foreground" data-bind="stats.monthlyRevenue">₹4.2L</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Businesses Management Table -->
+                    <div class="bg-card rounded-lg border border-border">
+                        <div class="px-6 py-4 border-b border-border">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xl font-semibold text-foreground">Manage Businesses</h3>
+                                <div class="flex items-center space-x-3">
+                                    <input type="text" placeholder="Search businesses..." class="bg-input border border-border rounded-lg px-3 py-2 text-sm text-foreground focus:ring-2 focus:ring-ring" />
+                                    <button class="bg-primary text-primary-foreground px-3 py-2 rounded-lg text-sm hover:bg-primary/90 transition-colors">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-muted">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Business</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Category</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Products</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Status</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-border">
+                                    <!-- @MAP: businesses.map(business => ( -->
+                                    <tr class="hover:bg-muted/30 transition-colors">
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center">
+                                                <i class="fas fa-tshirt text-primary mr-3"></i>
+                                                <div>
+                                                    <p class="font-medium text-foreground" data-bind="business.name">Mahek Sarees</p>
+                                                    <p class="text-sm text-muted-foreground" data-bind="business.location">MP Nagar, Bhopal</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm text-muted-foreground" data-bind="business.category">Fashion & Apparel</td>
+                                        <td class="px-6 py-4 text-sm text-foreground" data-bind="business.productCount">42</td>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/20 text-primary">Active</span>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center space-x-2">
+                                                <button class="text-primary hover:text-primary/80 transition-colors" data-event="click:editBusiness" data-business-id="mahek-sarees">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="text-muted-foreground hover:text-foreground transition-colors" data-event="click:viewBusiness" data-business-id="mahek-sarees">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="text-destructive hover:text-destructive/80 transition-colors" data-event="click:deleteBusiness" data-business-id="mahek-sarees">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-muted/30 transition-colors">
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center">
+                                                <i class="fas fa-candy-cane text-primary mr-3"></i>
+                                                <div>
+                                                    <p class="font-medium text-foreground" data-bind="business.name">Lucky Confectionary</p>
+                                                    <p class="text-sm text-muted-foreground" data-bind="business.location">Hamidia Road, Bhopal</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm text-muted-foreground" data-bind="business.category">Food & Beverages</td>
+                                        <td class="px-6 py-4 text-sm text-foreground" data-bind="business.productCount">38</td>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/20 text-primary">Active</span>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center space-x-2">
+                                                <button class="text-primary hover:text-primary/80 transition-colors" data-event="click:editBusiness" data-business-id="lucky-confectionary">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="text-muted-foreground hover:text-foreground transition-colors" data-event="click:viewBusiness" data-business-id="lucky-confectionary">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="text-destructive hover:text-destructive/80 transition-colors" data-event="click:deleteBusiness" data-business-id="lucky-confectionary">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-muted/30 transition-colors">
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center">
+                                                <i class="fas fa-wine-bottle text-primary mr-3"></i>
+                                                <div>
+                                                    <p class="font-medium text-foreground" data-bind="business.name">Sonia Enterprises</p>
+                                                    <p class="text-sm text-muted-foreground" data-bind="business.location">Kolar Road, Bhopal</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm text-muted-foreground" data-bind="business.category">Beverages</td>
+                                        <td class="px-6 py-4 text-sm text-foreground" data-bind="business.productCount">47</td>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/20 text-primary">Active</span>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center space-x-2">
+                                                <button class="text-primary hover:text-primary/80 transition-colors" data-event="click:editBusiness" data-business-id="sonia-enterprises">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="text-muted-foreground hover:text-foreground transition-colors" data-event="click:viewBusiness" data-business-id="sonia-enterprises">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="text-destructive hover:text-destructive/80 transition-colors" data-event="click:deleteBusiness" data-business-id="sonia-enterprises">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- @END_MAP )) -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: Admin Dashboard -->
+    </div>
+
+    <!-- ADD BUSINESS MODAL -->
+    <div id="add-business-modal" class="hidden fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <!-- @COMPONENT: Add Business Form -->
+        <div class="bg-card rounded-xl p-6 w-full max-w-2xl max-h-screen overflow-y-auto border border-border">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold">Add New Business</h3>
+                <button class="text-muted-foreground hover:text-foreground transition-colors" data-event="click:closeAddBusinessModal">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form class="space-y-6" data-event="submit:handleAddBusiness">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Business Name</label>
+                        <input type="text" name="businessName" class="w-full bg-input border border-border rounded-lg px-4 py-2 text-foreground focus:ring-2 focus:ring-ring focus:border-transparent" placeholder="Enter business name" required />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Category</label>
+                        <select name="category" class="w-full bg-input border border-border rounded-lg px-4 py-2 text-foreground focus:ring-2 focus:ring-ring focus:border-transparent" required>
+                            <option value="">Select category</option>
+                            <option value="fashion">Fashion & Apparel</option>
+                            <option value="food">Food & Beverages</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="home">Home & Garden</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2">Description</label>
+                    <textarea name="description" rows="4" class="w-full bg-input border border-border rounded-lg px-4 py-2 text-foreground focus:ring-2 focus:ring-ring focus:border-transparent" placeholder="Enter business description" required></textarea>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Phone</label>
+                        <input type="tel" name="phone" class="w-full bg-input border border-border rounded-lg px-4 py-2 text-foreground focus:ring-2 focus:ring-ring focus:border-transparent" placeholder="+91 9876543210" required />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email</label>
+                        <input type="email" name="email" class="w-full bg-input border border-border rounded-lg px-4 py-2 text-foreground focus:ring-2 focus:ring-ring focus:border-transparent" placeholder="business@email.com" required />
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2">Address</label>
+                    <textarea name="address" rows="3" class="w-full bg-input border border-border rounded-lg px-4 py-2 text-foreground focus:ring-2 focus:ring-ring focus:border-transparent" placeholder="Enter full address" required></textarea>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2">Business Logo/Image</label>
+                    <div class="border-2 border-dashed border-border rounded-lg p-8 text-center">
+                        <!-- @FUNCTIONALITY: Implement file upload for business images -->
+                        <i class="fas fa-cloud-upload-alt text-4xl text-muted-foreground mb-4"></i>
+                        <p class="text-muted-foreground mb-2">Drag and drop an image here, or click to select</p>
+                        <input type="file" accept="image/*" class="hidden" />
+                        <button type="button" class="bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors">
+                            Choose File
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-end space-x-4">
+                    <button type="button" class="px-6 py-2 text-muted-foreground hover:text-foreground transition-colors" data-event="click:closeAddBusinessModal">
+                        Cancel
+                    </button>
+                    <button type="submit" class="bg-primary text-primary-foreground px-6 py-2 rounded-lg hover:bg-primary/90 transition-colors font-semibold">
+                        Create Business
+                    </button>
+                </div>
+            </form>
+        </div>
+        <!-- @END_COMPONENT: Add Business Form -->
+    </div>
+
+    <script>
+        (function() {
+            // TODO: Implement business logic, API calls, or state management
+            // This is a mockup - actual implementation would include:
+            // - React Router for navigation
+            // - State management (Redux/Context)
+            // - API integration for CRUD operations
+            // - JWT authentication handling
+            // - Google Maps integration
+            // - File upload functionality
+            // - Form validation and error handling
+            
+            // Basic UI interaction handlers for demo purposes
+            const showView = (viewId) => {
+                document.querySelectorAll('[id$="-view"], [id$="-dashboard"]').forEach(view => {
+                    view.classList.add('hidden');
+                });
+                document.getElementById(viewId).classList.remove('hidden');
+            };
+            
+            const showModal = (modalId) => {
+                document.getElementById(modalId).classList.remove('hidden');
+            };
+            
+            const hideModal = (modalId) => {
+                document.getElementById(modalId).classList.add('hidden');
+            };
+            
+            // Navigation handlers
+            document.addEventListener('click', (e) => {
+                const target = e.target.closest('[data-event]');
+                if (!target) return;
+                
+                const eventType = target.dataset.event;
+                
+                switch(eventType) {
+                    case 'click:navigateHome':
+                        showView('homepage-view');
+                        break;
+                    case 'click:navigateBusiness':
+                    case 'click:viewBusiness':
+                        showView('business-view');
+                        break;
+                    case 'click:showAdminLogin':
+                        showModal('admin-login-modal');
+                        break;
+                    case 'click:closeAdminModal':
+                        hideModal('admin-login-modal');
+                        break;
+                    case 'click:goBack':
+                        showView('homepage-view');
+                        break;
+                    case 'click:addNewBusiness':
+                        showModal('add-business-modal');
+                        break;
+                    case 'click:closeAddBusinessModal':
+                        hideModal('add-business-modal');
+                        break;
+                    case 'click:adminLogout':
+                        showView('homepage-view');
+                        hideModal('admin-login-modal');
+                        break;
+                    case 'submit:handleAdminLogin':
+                        e.preventDefault();
+                        // Mock admin login - in real app, validate credentials
+                        hideModal('admin-login-modal');
+                        showView('admin-dashboard');
+                        break;
+                    case 'submit:handleAddBusiness':
+                        e.preventDefault();
+                        // Mock business creation
+                        hideModal('add-business-modal');
+                        alert('Business created successfully! (This is a mockup)');
+                        break;
+                }
+            });
+            
+            // Product filter functionality
+            document.addEventListener('click', (e) => {
+                if (e.target.hasAttribute('data-filter')) {
+                    const filter = e.target.dataset.filter;
+                    const products = document.querySelectorAll('[data-category]');
+                    
+                    // Update active filter button
+                    document.querySelectorAll('[data-filter]').forEach(btn => {
+                        btn.classList.remove('bg-primary', 'text-primary-foreground');
+                        btn.classList.add('bg-muted', 'text-muted-foreground');
+                    });
+                    e.target.classList.remove('bg-muted', 'text-muted-foreground');
+                    e.target.classList.add('bg-primary', 'text-primary-foreground');
+                    
+                    // Filter products
+                    products.forEach(product => {
+                        if (filter === 'all' || product.dataset.category === filter) {
+                            product.classList.remove('hidden');
+                        } else {
+                            product.classList.add('hidden');
+                        }
+                    });
+                }
+            });
+            
+        })();
+    </script>
+</body>
+</html>

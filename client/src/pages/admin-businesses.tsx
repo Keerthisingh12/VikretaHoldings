@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Building, Plus, Edit, Eye, Trash2, Search } from "lucide-react";
+import { Plus, Edit, Eye, Trash2, Search } from "lucide-react";
 import { authService } from "@/lib/auth";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -25,6 +25,7 @@ export default function AdminBusinesses() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingBusiness, setEditingBusiness] = useState<Business | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
+
   const [formData, setFormData] = useState({
     name: "",
     category: "",
@@ -35,6 +36,7 @@ export default function AdminBusinesses() {
     fullAddress: "",
     icon: "fas fa-building",
     slug: "",
+    imageUrl: "",
   });
 
   useEffect(() => {
@@ -60,39 +62,19 @@ export default function AdminBusinesses() {
       queryClient.invalidateQueries({ queryKey: ["/api/businesses"] });
       setIsDialogOpen(false);
       resetForm();
-      toast({
-        title: "Success",
-        description: "Business created successfully!",
-      });
-    },
-    onError: (error: any) => {
-      toast({
-        title: "Error",
-        description: error.message || "Failed to create business",
-        variant: "destructive",
-      });
+      toast({ title: "Success", description: "Business created successfully!" });
     },
   });
 
   const updateBusinessMutation = useMutation({
-    mutationFn: ({ id, data }: { id: string; data: any }) => 
+    mutationFn: ({ id, data }: { id: string; data: any }) =>
       apiRequest("PUT", `/api/businesses/${id}`, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/businesses"] });
       setIsDialogOpen(false);
       setEditingBusiness(null);
       resetForm();
-      toast({
-        title: "Success",
-        description: "Business updated successfully!",
-      });
-    },
-    onError: (error: any) => {
-      toast({
-        title: "Error",
-        description: error.message || "Failed to update business",
-        variant: "destructive",
-      });
+      toast({ title: "Success", description: "Business updated successfully!" });
     },
   });
 
@@ -100,23 +82,9 @@ export default function AdminBusinesses() {
     mutationFn: (businessId: string) => apiRequest("DELETE", `/api/businesses/${businessId}`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/businesses"] });
-      toast({
-        title: "Success",
-        description: "Business deleted successfully!",
-      });
-    },
-    onError: (error: any) => {
-      toast({
-        title: "Error",
-        description: error.message || "Failed to delete business",
-        variant: "destructive",
-      });
+      toast({ title: "Success", description: "Business deleted successfully!" });
     },
   });
-
-  const handleLogout = () => {
-    setLocation("/");
-  };
 
   const resetForm = () => {
     setFormData({
@@ -129,25 +97,27 @@ export default function AdminBusinesses() {
       fullAddress: "",
       icon: "fas fa-building",
       slug: "",
+      imageUrl: "",
     });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
-    const slug = formData.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    
+    const slug = formData.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     if (editingBusiness) {
       updateBusinessMutation.mutate({
         id: editingBusiness.id,
-        data: { ...formData, slug, isActive: true }
+        data: {
+  ...formData,
+  imageUrl: formData.imageUrl || editingBusiness?.imageUrl,
+  slug,
+  isActive: true,
+}
+
+
       });
     } else {
-      createBusinessMutation.mutate({
-        ...formData,
-        slug,
-        isActive: true,
-      });
+      createBusinessMutation.mutate({ ...formData, slug, isActive: true });
     }
   };
 
@@ -163,6 +133,7 @@ export default function AdminBusinesses() {
       fullAddress: business.fullAddress,
       icon: business.icon,
       slug: business.slug,
+      imageUrl: business.imageUrl || "",
     });
     setIsDialogOpen(true);
   };
@@ -173,9 +144,10 @@ export default function AdminBusinesses() {
     }
   };
 
-  const filteredBusinesses = businesses.filter(business =>
-    business.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    business.category.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredBusinesses = businesses.filter(
+    (business) =>
+      business.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      business.category.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   if (!isAuthenticated) {
@@ -188,50 +160,46 @@ export default function AdminBusinesses() {
 
   return (
     <div className="flex h-screen bg-background">
-      <AdminSidebar onLogout={handleLogout} />
-      
+      <AdminSidebar onLogout={() => setLocation("/")} />
+
       <div className="flex-1 flex flex-col overflow-hidden">
         <header className="bg-card border-b border-border px-6 py-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold text-foreground" data-testid="businesses-title">
-              Business Management
-            </h2>
-            <Dialog open={isDialogOpen} onOpenChange={(open) => {
-              setIsDialogOpen(open);
-              if (!open) {
-                setEditingBusiness(null);
-                resetForm();
-              }
-            }}>
+            <h2 className="text-2xl font-bold text-foreground">Business Management</h2>
+
+            <Dialog
+              open={isDialogOpen}
+              onOpenChange={(open) => {
+                setIsDialogOpen(open);
+                if (!open) {
+                  setEditingBusiness(null);
+                  resetForm();
+                }
+              }}
+            >
               <DialogTrigger asChild>
-                <Button className="bg-primary text-primary-foreground hover:bg-primary/90" data-testid="add-business-btn">
-                  <Plus className="mr-2" size={16} />
-                  Add Business
+                <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
+                  <Plus size={16} className="mr-2" /> Add Business
                 </Button>
               </DialogTrigger>
+
               <DialogContent className="max-w-2xl">
                 <DialogHeader>
-                  <DialogTitle>
-                    {editingBusiness ? "Edit Business" : "Add New Business"}
-                  </DialogTitle>
+                  <DialogTitle>{editingBusiness ? "Edit Business" : "Add New Business"}</DialogTitle>
                 </DialogHeader>
+
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <Label htmlFor="name">Business Name</Label>
-                      <Input
-                        id="name"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        required
-                        data-testid="business-name-input"
-                      />
+                      <Label>Business Name</Label>
+                      <Input value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} required />
                     </div>
+
                     <div>
-                      <Label htmlFor="category">Category</Label>
-                      <Select value={formData.category} onValueChange={(value) => setFormData({ ...formData, category: value })}>
-                        <SelectTrigger data-testid="business-category-select">
-                          <SelectValue placeholder="Select category" />
+                      <Label>Category</Label>
+                      <Select value={formData.category} onValueChange={(v) => setFormData({ ...formData, category: v })}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select Category" />
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="Fashion & Apparel">Fashion & Apparel</SelectItem>
@@ -243,77 +211,72 @@ export default function AdminBusinesses() {
                       </Select>
                     </div>
                   </div>
-                  
+
                   <div>
-                    <Label htmlFor="description">Description</Label>
-                    <Textarea
-                      id="description"
-                      value={formData.description}
-                      onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                      required
-                      data-testid="business-description-input"
-                    />
+                    <Label>Description</Label>
+                    <Textarea value={formData.description} onChange={(e) => setFormData({ ...formData, description: e.target.value })} required />
                   </div>
-                  
+
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <Label htmlFor="phone">Phone</Label>
-                      <Input
-                        id="phone"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        required
-                        data-testid="business-phone-input"
-                      />
+                      <Label>Phone</Label>
+                      <Input value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} required />
                     </div>
                     <div>
-                      <Label htmlFor="email">Email</Label>
-                      <Input
-                        id="email"
-                        type="email"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        required
-                        data-testid="business-email-input"
-                      />
+                      <Label>Email</Label>
+                      <Input type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} required />
                     </div>
                   </div>
-                  
+
                   <div>
-                    <Label htmlFor="address">Address</Label>
-                    <Input
-                      id="address"
-                      value={formData.address}
-                      onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                      required
-                      data-testid="business-address-input"
+                    <Label>Address</Label>
+                    <Input value={formData.address} onChange={(e) => setFormData({ ...formData, address: e.target.value })} required />
+                  </div>
+
+                  <div>
+                    <Label>Full Address</Label>
+                    <Textarea value={formData.fullAddress} onChange={(e) => setFormData({ ...formData, fullAddress: e.target.value })} required />
+                  </div>
+
+                  <div>
+                    <Label>Business Image</Label>
+
+                    {(formData.imageUrl || editingBusiness?.imageUrl) && (
+  <img
+    src={formData.imageUrl || editingBusiness?.imageUrl}
+    className="w-28 h-28 rounded mb-2 border object-cover"
+  />
+)}
+
+
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+
+                        const fd = new FormData();
+                        fd.append("image", file);
+
+                        const res = await fetch("http://localhost:5000/api/upload", {
+                          method: "POST",
+                          body: fd,
+                        });
+
+                        const data = await res.json();
+
+                        setFormData((prev) => ({ ...prev, imageUrl: data.url }));
+                      }}
                     />
                   </div>
-                  
-                  <div>
-                    <Label htmlFor="fullAddress">Full Address</Label>
-                    <Textarea
-                      id="fullAddress"
-                      value={formData.fullAddress}
-                      onChange={(e) => setFormData({ ...formData, fullAddress: e.target.value })}
-                      required
-                      data-testid="business-full-address-input"
-                    />
-                  </div>
-                  
+
                   <div className="flex justify-end space-x-4">
                     <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
                       Cancel
                     </Button>
-                    <Button 
-                      type="submit" 
-                      disabled={createBusinessMutation.isPending || updateBusinessMutation.isPending}
-                      data-testid="create-business-submit"
-                    >
-                      {createBusinessMutation.isPending || updateBusinessMutation.isPending 
-                        ? (editingBusiness ? "Updating..." : "Creating...") 
-                        : (editingBusiness ? "Update Business" : "Create Business")
-                      }
+                    <Button type="submit">
+                      {editingBusiness ? "Update Business" : "Create Business"}
                     </Button>
                   </div>
                 </form>
@@ -329,22 +292,17 @@ export default function AdminBusinesses() {
                 <span>All Businesses</span>
                 <div className="flex items-center space-x-3">
                   <div className="relative">
-                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground" size={16} />
-                    <Input 
-                      placeholder="Search businesses..." 
-                      className="w-64 pl-10"
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}
-                      data-testid="search-businesses"
-                    />
+                    <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                    <Input placeholder="Search..." className="w-64 pl-10" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
                   </div>
                 </div>
               </CardTitle>
             </CardHeader>
+
             <CardContent>
               {businessesLoading ? (
-                <div className="flex justify-center py-8">
-                  <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-primary"></div>
+                <div className="flex justify-center py-6">
+                  <div className="animate-spin h-16 w-16 rounded-full border-b-2 border-primary" />
                 </div>
               ) : (
                 <Table>
@@ -357,60 +315,49 @@ export default function AdminBusinesses() {
                       <TableHead>Actions</TableHead>
                     </TableRow>
                   </TableHeader>
+
                   <TableBody>
                     {filteredBusinesses.map((business) => (
-                      <TableRow key={business.id} data-testid={`business-row-${business.slug}`}>
+                      <TableRow key={business.id}>
                         <TableCell>
-                          <div className="flex items-center">
-                            <i className={`${business.icon} text-primary mr-3`}></i>
+                          <div className="flex items-center gap-3">
+                            <img
+                              src={business.imageUrl || "/placeholder.png"}
+                              className="w-10 h-10 rounded object-cover border"
+                            />
                             <div>
-                              <p className="font-medium text-foreground">{business.name}</p>
-                              <p className="text-sm text-muted-foreground">{business.address}</p>
+                              <p className="font-medium">{business.name}</p>
+                              <p className="text-xs text-muted-foreground">{business.address}</p>
                             </div>
                           </div>
                         </TableCell>
-                        <TableCell className="text-muted-foreground">{business.category}</TableCell>
-                        <TableCell>
-                          <div className="text-sm">
-                            <p>{business.phone}</p>
-                            <p className="text-muted-foreground">{business.email}</p>
-                          </div>
+
+                        <TableCell>{business.category}</TableCell>
+
+                        <TableCell className="text-sm">
+                          <p>{business.phone}</p>
+                          <p className="text-muted-foreground">{business.email}</p>
                         </TableCell>
+
                         <TableCell>
-                          <Badge 
-                            variant={business.isActive ? "default" : "secondary"}
-                            data-testid={`business-status-${business.slug}`}
-                          >
+                          <Badge variant={business.isActive ? "default" : "secondary"}>
                             {business.isActive ? "Active" : "Inactive"}
                           </Badge>
                         </TableCell>
+
                         <TableCell>
-                          <div className="flex items-center space-x-2">
-                            <Button 
-                              size="sm" 
-                              variant="ghost"
-                              onClick={() => handleEdit(business)}
-                              data-testid={`edit-business-${business.slug}`}
-                            >
+                          <div className="flex items-center gap-2">
+                            <Button size="sm" variant="ghost" onClick={() => handleEdit(business)}>
                               <Edit size={16} />
                             </Button>
-                            <Button 
-                              size="sm" 
-                              variant="ghost"
-                              asChild
-                              data-testid={`view-business-${business.slug}`}
-                            >
-                              <a href={`/business/${business.slug}`} target="_blank" rel="noopener noreferrer">
+
+                            <Button size="sm" variant="ghost" asChild>
+                              <a href={`/business/${business.slug}`} target="_blank">
                                 <Eye size={16} />
                               </a>
                             </Button>
-                            <Button 
-                              size="sm" 
-                              variant="ghost"
-                              onClick={() => handleDelete(business.id)}
-                              className="text-destructive hover:text-destructive/80"
-                              data-testid={`delete-business-${business.slug}`}
-                            >
+
+                            <Button size="sm" variant="ghost" className="text-destructive" onClick={() => handleDelete(business.id)}>
                               <Trash2 size={16} />
                             </Button>
                           </div>

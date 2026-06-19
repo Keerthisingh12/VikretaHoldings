@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Mahek sarees",
+    "slug": "mahek-sarees",
+    "category": "Fashion & Apparel",
+    "description": "Premium wholesaler of traditional and contemporary sarees. Serving retailers across Central India with authentic designs and competitive pricing.\n",
+    "phone": "+919876543210",
+    "email": "info@maheksarees.com",
+    "address": "MP Nagar, Bhopal",
+    "fullAddress": "Shop No. 15, MP Nagar Zone-I, Near DB Mall, Bhopal, Madhya Pradesh 462011",
+    "icon": "fas fa-building",
+    "imageUrl": "/uploads/products/1763318426432-Screenshot_2025-11-17_001001.png",
+    "isActive": true,
+    "id": "20b04e0e-44a9-448b-841e-3420fd839089",
+    "createdAt": "2025-11-16T18:40:33.523Z"
+  },
+  {
+    "name": "Sonia Enterprises",
+    "slug": "sonia-enterprises",
+    "category": "Beverages",
+    "description": "Comprehensive beverages wholesaler and distributor. From soft drinks to health beverages, serving the growing demand across Central India.\n",
+    "phone": "+919876543212",
+    "email": "info@soniaenterprises.com",
+    "address": "Kolar Road, Bhopal",
+    "fullAddress": "Warehouse No. 5, Kolar Road Industrial Area, Bhopal, Madhya Pradesh 462042",
+    "icon": "fas fa-building",
+    "imageUrl": "/uploads/products/1763318784348-juice.jpg",
+    "isActive": true,
+    "id": "61b978c8-e7d8-4202-98aa-b099f98faa96",
+    "createdAt": "2025-11-16T18:46:27.549Z"
+  },
+  {
+    "name": "cwgehjcvw",
+    "slug": "cwgehjcvw",
+    "category": "Food & Beverages",
+    "description": "cededwec",
+    "phone": "+91 9876543210",
+    "email": "info@maheksarees.com",
+    "address": "cjkwbb",
+    "fullAddress": "#4151, Sai Krupa, 14th A Main, Indiranagar, HAL 2nd Stage\nBanaglore",
+    "icon": "fas fa-building",
+    "isActive": true,
+    "id": "f46c4afe-aba2-42c0-8d0a-06cec35e87ed",
+    "imageUrl": null,
+    "createdAt": "2025-11-17T03:34:32.252Z"
+  },
+  {
+    "name": "HIYGIBYUGUG",
+    "slug": "hiygibyugug",
+    "category": "Electronics",
+    "description": "GYUGTUYI",
+    "phone": "8464564",
+    "email": "BHUGYIU@GMAIL.COM",
+    "address": "GYUYUI",
+    "fullAddress": "YTYUIYGUJG",
+    "icon": "fas fa-building",
+    "isActive": true,
+    "id": "19e78903-345d-47b6-a30c-50766bbb578b",
+    "imageUrl": null,
+    "createdAt": "2025-11-22T05:20:27.726Z"
+  }
+]

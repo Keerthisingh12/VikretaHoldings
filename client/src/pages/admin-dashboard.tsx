@@ -11,11 +11,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Building, Package, Users, TrendingUp, Plus, Edit, Eye, Trash2 } from "lucide-react";
+import { Building, Package, Users, TrendingUp, Plus, Edit, Eye, Trash2, Mail } from "lucide-react";
 import { authService } from "@/lib/auth";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import type { Business } from "@shared/schema";
+import type { Business, Enquiry, Product } from "@shared/schema";
 
 interface Stats {
   totalBusinesses: number;
@@ -63,6 +63,20 @@ export default function AdminDashboard() {
     queryKey: ["/api/businesses"],
     enabled: isAuthenticated,
   });
+
+  const { data: enquiries = [], isLoading: enquiriesLoading } = useQuery<Enquiry[]>({
+    queryKey: ["/api/admin/enquiries"],
+    enabled: isAuthenticated,
+  });
+
+  // Fetch all products to display product names in enquiries
+  const { data: allProducts = [] } = useQuery<Product[]>({
+    queryKey: ["/api/admin/all-products"],
+    enabled: isAuthenticated,
+  });
+
+  // Create a map of product ID to product name
+  const productMap = new Map(allProducts.map(p => [p.id, p.name]));
 
   const createBusinessMutation = useMutation({
     mutationFn: (businessData: any) => apiRequest("POST", "/api/businesses", businessData),
@@ -429,6 +443,139 @@ export default function AdminDashboard() {
                               onClick={() => handleDelete(business.id)}
                               className="text-destructive hover:text-destructive/80"
                               data-testid={`delete-business-${business.slug}`}
+                            >
+                              <Trash2 size={16} />
+                            </Button>
+                          </div>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Enquiries Section */}
+          <Card className="mt-8">
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <Mail className="mr-2" size={20} />
+                Product Enquiries
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {enquiriesLoading ? (
+                <div className="flex justify-center py-8">
+                  <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-primary"></div>
+                </div>
+              ) : enquiries.length === 0 ? (
+                <div className="text-center py-8 text-muted-foreground">
+                  No enquiries yet
+                </div>
+              ) : (
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Product</TableHead>
+                      <TableHead>Customer</TableHead>
+                      <TableHead>Contact</TableHead>
+                      <TableHead>Message</TableHead>
+                      <TableHead>Status</TableHead>
+                      <TableHead>Date</TableHead>
+                      <TableHead>Actions</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {enquiries.map((enquiry) => (
+                      <TableRow key={enquiry.id}>
+                        <TableCell className="font-medium">
+                          {enquiry.productId 
+                            ? (productMap.get(enquiry.productId) || enquiry.productId.substring(0, 8) + "...")
+                            : "Business Enquiry"}
+                        </TableCell>
+                        <TableCell>
+                          <div>
+                            <p className="font-medium">{enquiry.name}</p>
+                          </div>
+                        </TableCell>
+                        <TableCell>
+                          <div className="text-sm">
+                            <p>{enquiry.email}</p>
+                            <p className="text-muted-foreground">{enquiry.phone}</p>
+                          </div>
+                        </TableCell>
+                        <TableCell className="max-w-xs truncate">
+                          {enquiry.message || "No message"}
+                        </TableCell>
+                        <TableCell>
+                          <Badge 
+                            variant={
+                              enquiry.status === "resolved" ? "default" : 
+                              enquiry.status === "contacted" ? "secondary" : 
+                              "outline"
+                            }
+                          >
+                            {enquiry.status}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-sm text-muted-foreground">
+                          {new Date(enquiry.createdAt).toLocaleDateString()}
+                        </TableCell>
+                        <TableCell>
+                          <div className="flex items-center space-x-2">
+                            <Select
+                              value={enquiry.status}
+                              onValueChange={(value) => {
+                                apiRequest("PUT", `/api/admin/enquiries/${enquiry.id}`, { status: value })
+                                  .then(() => {
+                                    queryClient.invalidateQueries({ queryKey: ["/api/admin/enquiries"] });
+                                    toast({
+                                      title: "Success",
+                                      description: "Enquiry status updated",
+                                    });
+                                  })
+                                  .catch((error: any) => {
+                                    toast({
+                                      title: "Error",
+                                      description: error.message || "Failed to update status",
+                                      variant: "destructive",
+                                    });
+                                  });
+                              }}
+                            >
+                              <SelectTrigger className="w-32">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="pending">Pending</SelectItem>
+                                <SelectItem value="contacted">Contacted</SelectItem>
+                                <SelectItem value="resolved">Resolved</SelectItem>
+                              </SelectContent>
+                            </Select>
+                            <Button 
+                              size="sm" 
+                              variant="ghost"
+                              onClick={() => {
+                                if (confirm("Are you sure you want to delete this enquiry?")) {
+                                  apiRequest("DELETE", `/api/admin/enquiries/${enquiry.id}`)
+                                    .then(() => {
+                                      queryClient.invalidateQueries({ queryKey: ["/api/admin/enquiries"] });
+                                      toast({
+                                        title: "Success",
+                                        description: "Enquiry deleted successfully",
+                                      });
+                                    })
+                                    .catch((error: any) => {
+                                      toast({
+                                        title: "Error",
+                                        description: error.message || "Failed to delete enquiry",
+                                        variant: "destructive",
+                                      });
+                                    });
+                                }
+                              }}
+                              className="text-destructive hover:text-destructive/80"
                             >
                               <Trash2 size={16} />
                             </Button>

@@ -43,7 +43,7 @@ export default function Home() {
               Empowering <span className="text-primary">MSME</span> Excellence
             </h2>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed" data-testid="hero-description">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.
+              Vikreta is a leading MSME holding company based in Bhopal, Madhya Pradesh. We empower excellence across diverse business verticals, from fashion and apparel to food & beverages. With over 15 years of experience, we serve retailers and distributors across Central India with quality products, competitive pricing, and exceptional service.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button 
@@ -52,13 +52,6 @@ export default function Home() {
                 data-testid="explore-businesses-btn"
               >
                 Explore Our Businesses
-              </Button>
-              <Button 
-                variant="outline"
-                className="border-border text-foreground px-8 py-4 rounded-lg hover:bg-muted/50 text-lg"
-                data-testid="learn-more-btn"
-              >
-                Learn More
               </Button>
             </div>
           </div>

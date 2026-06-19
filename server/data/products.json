@@ -1,0 +1,68 @@
+[
+  {
+    "businessId": "20b04e0e-44a9-448b-841e-3420fd839089",
+    "name": "Cotton Print Saree",
+    "description": "Comfortable cotton with vibrant prints\n",
+    "price": 1200100,
+    "category": "Cotton",
+    "imageUrl": "/uploads/products/1763319000638-Screenshot_2025-11-17_001001.png",
+    "isActive": true,
+    "id": "71883a92-0685-4622-bbc7-305860a068e0",
+    "createdAt": "2025-11-16T18:49:25.079Z"
+  },
+  {
+    "businessId": "20b04e0e-44a9-448b-841e-3420fd839089",
+    "name": "Designer Collection",
+    "description": "Modern designer saree with unique cuts\n",
+    "price": 1000000,
+    "category": "Designer",
+    "imageUrl": "/uploads/products/1763319069227-modernsaree.webp",
+    "isActive": true,
+    "id": "260309e5-4135-4f7b-8c12-9b53d518ae0a",
+    "createdAt": "2025-11-16T18:51:10.993Z"
+  },
+  {
+    "businessId": "47eb7465-e743-440e-922b-e831d5dbfc42",
+    "name": "Chocolate cake",
+    "description": "Rich chocolately creamy cake",
+    "price": 50000,
+    "category": "cakes",
+    "imageUrl": "/uploads/products/1763319363081-choco.jpg",
+    "isActive": true,
+    "id": "d84d3147-7b73-442e-b3be-c4966e34ff84",
+    "createdAt": "2025-11-16T18:56:05.822Z"
+  },
+  {
+    "businessId": "f46c4afe-aba2-42c0-8d0a-06cec35e87ed",
+    "name": "nfngf",
+    "description": "fhgfhg",
+    "price": 55500,
+    "category": "Designer",
+    "imageUrl": "",
+    "isActive": true,
+    "id": "87610c47-14c5-4c81-818f-f7605995a741",
+    "createdAt": "2025-11-17T03:35:42.899Z"
+  },
+  {
+    "businessId": "19e78903-345d-47b6-a30c-50766bbb578b",
+    "name": "Y8TIY7IUI",
+    "description": "UTYIUOIYGUYIYI",
+    "price": 9764600,
+    "category": "GYTY8T8Y",
+    "imageUrl": "",
+    "isActive": true,
+    "id": "04b0260d-31c2-4064-9a40-821a27e51254",
+    "createdAt": "2025-11-22T05:21:35.246Z"
+  },
+  {
+    "businessId": "61b978c8-e7d8-4202-98aa-b099f98faa96",
+    "name": "efsd",
+    "description": "tger",
+    "price": 123400,
+    "category": "Silk",
+    "imageUrl": "",
+    "isActive": true,
+    "id": "0bcb2937-3f64-4298-936b-3b8f79b34b7b",
+    "createdAt": "2025-11-22T06:03:01.733Z"
+  }
+]

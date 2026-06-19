@@ -1,239 +1,222 @@
-import { type User, type InsertUser, type Business, type InsertBusiness, type Product, type InsertProduct } from "@shared/schema";
+import {
+  type User,
+  type InsertUser,
+  type Business,
+  type InsertBusiness,
+  type Product,
+  type InsertProduct,
+  type Enquiry,
+  type InsertEnquiry,
+} from "@shared/schema";
+
 import { randomUUID } from "crypto";
 import bcrypt from "bcryptjs";
+import fs from "fs";
+import path from "path";
 
 export interface IStorage {
-  // User methods
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
-  
-  // Business methods
+
   getAllBusinesses(): Promise<Business[]>;
   getBusinessById(id: string): Promise<Business | undefined>;
   getBusinessBySlug(slug: string): Promise<Business | undefined>;
   createBusiness(business: InsertBusiness): Promise<Business>;
   updateBusiness(id: string, business: Partial<InsertBusiness>): Promise<Business | undefined>;
   deleteBusiness(id: string): Promise<boolean>;
-  
-  // Product methods
+
   getProductsByBusinessId(businessId: string): Promise<Product[]>;
   getProductById(id: string): Promise<Product | undefined>;
   createProduct(product: InsertProduct): Promise<Product>;
   updateProduct(id: string, product: Partial<InsertProduct>): Promise<Product | undefined>;
   deleteProduct(id: string): Promise<boolean>;
+
+  getAllEnquiries(): Promise<Enquiry[]>;
+  getEnquiryById(id: string): Promise<Enquiry | undefined>;
+  createEnquiry(enquiry: InsertEnquiry): Promise<Enquiry>;
+  updateEnquiry(id: string, enquiry: Partial<InsertEnquiry>): Promise<Enquiry | undefined>;
+  deleteEnquiry(id: string): Promise<boolean>;
+}
+
+const DATA_DIR = path.join(process.cwd(), "server", "data");
+const BUSINESS_FILE = path.join(DATA_DIR, "businesses.json");
+const PRODUCT_FILE = path.join(DATA_DIR, "products.json");
+
+function saveJSON(file: string, data: any) {
+  fs.writeFileSync(file, JSON.stringify([...data.values()], null, 2));
+}
+
+function loadJSON(file: string) {
+  if (!fs.existsSync(file)) return [];
+  try {
+    return JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch {
+    return [];
+  }
 }
 
 export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-  private businesses: Map<string, Business>;
-  private products: Map<string, Product>;
+  private users = new Map<string, User>();
+  private businesses = new Map<string, Business>();
+  private products = new Map<string, Product>();
+  private enquiries = new Map<string, Enquiry>();
 
   constructor() {
-    this.users = new Map();
-    this.businesses = new Map();
-    this.products = new Map();
-    
-    // Initialize with default admin user and sample businesses
-    this.initializeData();
+    this.loadPersistedData();
+    this.initializeAdmin();
   }
 
-  private async initializeData() {
-    // Create default admin user
+  private loadPersistedData() {
+    const businessData = loadJSON(BUSINESS_FILE);
+    businessData.forEach((b: Business) => this.businesses.set(b.id, b));
+
+    const productData = loadJSON(PRODUCT_FILE);
+    productData.forEach((p: Product) => this.products.set(p.id, p));
+  }
+
+  private async initializeAdmin() {
     const hashedPassword = await bcrypt.hash("admin123", 10);
-    const adminUser: User = {
+    const admin = {
       id: randomUUID(),
       username: "admin",
       password: hashedPassword,
     };
-    this.users.set(adminUser.id, adminUser);
-
-    // Create sample businesses
-    const mahekSarees: Business = {
-      id: randomUUID(),
-      name: "Mahek Sarees",
-      slug: "mahek-sarees",
-      category: "Fashion & Apparel",
-      description: "Premium wholesaler of traditional and contemporary sarees. Serving retailers across Central India with authentic designs and competitive pricing.",
-      phone: "+91 9876543210",
-      email: "info@maheksarees.com",
-      address: "MP Nagar, Bhopal",
-      fullAddress: "Shop No. 15, MP Nagar Zone-I, Near DB Mall, Bhopal, Madhya Pradesh 462011",
-      icon: "fas fa-tshirt",
-      imageUrl: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-      isActive: true,
-      createdAt: new Date(),
-    };
-
-    const luckyConfectionary: Business = {
-      id: randomUUID(),
-      name: "Lucky Confectionary",
-      slug: "lucky-confectionary",
-      category: "Food & Beverages",
-      description: "Leading distributor of confectionary goods, sweets, and snacks. Quality products from trusted brands delivered across Madhya Pradesh.",
-      phone: "+91 9876543211",
-      email: "info@luckyconfectionary.com",
-      address: "Hamidia Road, Bhopal",
-      fullAddress: "Shop No. 28, Hamidia Road, Near Taj-ul-Masajid, Bhopal, Madhya Pradesh 462001",
-      icon: "fas fa-candy-cane",
-      imageUrl: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-      isActive: true,
-      createdAt: new Date(),
-    };
-
-    const soniaEnterprises: Business = {
-      id: randomUUID(),
-      name: "Sonia Enterprises",
-      slug: "sonia-enterprises",
-      category: "Beverages",
-      description: "Comprehensive beverages wholesaler and distributor. From soft drinks to health beverages, serving the growing demand across Central India.",
-      phone: "+91 9876543212",
-      email: "info@soniaenterprises.com",
-      address: "Kolar Road, Bhopal",
-      fullAddress: "Warehouse No. 5, Kolar Road Industrial Area, Bhopal, Madhya Pradesh 462042",
-      icon: "fas fa-wine-bottle",
-      imageUrl: "https://images.unsplash.com/photo-1544145945-f90425340c7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-      isActive: true,
-      createdAt: new Date(),
-    };
-
-    this.businesses.set(mahekSarees.id, mahekSarees);
-    this.businesses.set(luckyConfectionary.id, luckyConfectionary);
-    this.businesses.set(soniaEnterprises.id, soniaEnterprises);
-
-    // Add sample products for Mahek Sarees
-    const sampleProducts: Product[] = [
-      {
-        id: randomUUID(),
-        businessId: mahekSarees.id,
-        name: "Premium Silk Saree",
-        description: "Elegant red silk with golden embroidery",
-        price: 850000, // ₹8,500 in paise
-        category: "silk",
-        imageUrl: "https://images.unsplash.com/photo-1583391733981-b3ed3de9b56b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600",
-        isActive: true,
-        createdAt: new Date(),
-      },
-      {
-        id: randomUUID(),
-        businessId: mahekSarees.id,
-        name: "Cotton Print Saree",
-        description: "Comfortable cotton with vibrant prints",
-        price: 120000, // ₹1,200 in paise
-        category: "cotton",
-        imageUrl: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600",
-        isActive: true,
-        createdAt: new Date(),
-      },
-      {
-        id: randomUUID(),
-        businessId: mahekSarees.id,
-        name: "Designer Collection",
-        description: "Modern designer saree with unique cuts",
-        price: 1500000, // ₹15,000 in paise
-        category: "designer",
-        imageUrl: "https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600",
-        isActive: true,
-        createdAt: new Date(),
-      },
-    ];
-
-    sampleProducts.forEach(product => {
-      this.products.set(product.id, product);
-    });
+    this.users.set(admin.id, admin);
   }
 
-  // User methods
-  async getUser(id: string): Promise<User | undefined> {
+  private persistBusinesses() {
+    saveJSON(BUSINESS_FILE, this.businesses);
+  }
+
+  private persistProducts() {
+    saveJSON(PRODUCT_FILE, this.products);
+  }
+
+  // USER ================================
+  async getUser(id: string) {
     return this.users.get(id);
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+  async getUserByUsername(username: string) {
+    return [...this.users.values()].find((u) => u.username === username);
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
+  async createUser(insert: InsertUser) {
     const id = randomUUID();
-    const hashedPassword = await bcrypt.hash(insertUser.password, 10);
-    const user: User = { ...insertUser, id, password: hashedPassword };
+    const hashed = await bcrypt.hash(insert.password, 10);
+    const user = { ...insert, id, password: hashed };
     this.users.set(id, user);
     return user;
   }
 
-  // Business methods
-  async getAllBusinesses(): Promise<Business[]> {
-    return Array.from(this.businesses.values()).filter(b => b.isActive);
+  // BUSINESS ================================
+  async getAllBusinesses() {
+    return [...this.businesses.values()];
   }
 
-  async getBusinessById(id: string): Promise<Business | undefined> {
+  async getBusinessById(id: string) {
     return this.businesses.get(id);
   }
 
-  async getBusinessBySlug(slug: string): Promise<Business | undefined> {
-    return Array.from(this.businesses.values()).find(b => b.slug === slug);
+  async getBusinessBySlug(slug: string) {
+    return [...this.businesses.values()].find((b) => b.slug === slug);
   }
 
-  async createBusiness(business: InsertBusiness): Promise<Business> {
-    const id = randomUUID();
-    const newBusiness: Business = {
-      ...business,
-      id,
-      imageUrl: business.imageUrl || null,
-      isActive: business.isActive ?? true,
+  async createBusiness(data: InsertBusiness) {
+    const business: Business = {
+      ...data,
+      id: randomUUID(),
+      imageUrl: data.imageUrl || null,
+      isActive: true,
       createdAt: new Date(),
     };
-    this.businesses.set(id, newBusiness);
-    return newBusiness;
+    this.businesses.set(business.id, business);
+    this.persistBusinesses();
+    return business;
   }
 
-  async updateBusiness(id: string, business: Partial<InsertBusiness>): Promise<Business | undefined> {
+  async updateBusiness(id: string, changes: Partial<InsertBusiness>) {
     const existing = this.businesses.get(id);
     if (!existing) return undefined;
-    
-    const updated: Business = { ...existing, ...business };
+
+    const updated = { ...existing, ...changes };
     this.businesses.set(id, updated);
+    this.persistBusinesses();
     return updated;
   }
 
-  async deleteBusiness(id: string): Promise<boolean> {
-    return this.businesses.delete(id);
+  async deleteBusiness(id: string) {
+    const ok = this.businesses.delete(id);
+    this.persistBusinesses();
+    return ok;
   }
 
-  // Product methods
-  async getProductsByBusinessId(businessId: string): Promise<Product[]> {
-    return Array.from(this.products.values()).filter(p => p.businessId === businessId && p.isActive);
+  // PRODUCT ================================
+  async getProductsByBusinessId(businessId: string) {
+    return [...this.products.values()].filter((p) => p.businessId === businessId);
   }
 
-  async getProductById(id: string): Promise<Product | undefined> {
+  async getProductById(id: string) {
     return this.products.get(id);
   }
 
-  async createProduct(product: InsertProduct): Promise<Product> {
-    const id = randomUUID();
-    const newProduct: Product = {
-      ...product,
-      id,
-      imageUrl: product.imageUrl || null,
-      isActive: product.isActive ?? true,
+  async createProduct(data: InsertProduct) {
+    const product: Product = {
+      ...data,
+      id: randomUUID(),
       createdAt: new Date(),
     };
-    this.products.set(id, newProduct);
-    return newProduct;
+    this.products.set(product.id, product);
+    this.persistProducts();
+    return product;
   }
 
-  async updateProduct(id: string, product: Partial<InsertProduct>): Promise<Product | undefined> {
+  async updateProduct(id: string, changes: Partial<InsertProduct>) {
     const existing = this.products.get(id);
     if (!existing) return undefined;
-    
-    const updated: Product = { ...existing, ...product };
+
+    const updated = { ...existing, ...changes };
     this.products.set(id, updated);
+    this.persistProducts();
     return updated;
   }
 
-  async deleteProduct(id: string): Promise<boolean> {
-    return this.products.delete(id);
+  async deleteProduct(id: string) {
+    const ok = this.products.delete(id);
+    this.persistProducts();
+    return ok;
+  }
+
+  // ENQUIRY (No persistence needed)
+  async getAllEnquiries() {
+    return [...this.enquiries.values()];
+  }
+
+  async getEnquiryById(id: string) {
+    return this.enquiries.get(id);
+  }
+
+  async createEnquiry(data: InsertEnquiry) {
+    const enquiry: Enquiry = {
+      ...data,
+      id: randomUUID(),
+      createdAt: new Date(),
+    };
+    this.enquiries.set(enquiry.id, enquiry);
+    return enquiry;
+  }
+
+  async updateEnquiry(id: string, changes: any) {
+    const e = this.enquiries.get(id);
+    if (!e) return undefined;
+    const updated = { ...e, ...changes };
+    this.enquiries.set(id, updated);
+    return updated;
+  }
+
+  async deleteEnquiry(id: string) {
+    return this.enquiries.delete(id);
   }
 }
 

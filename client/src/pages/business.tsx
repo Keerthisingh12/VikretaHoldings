@@ -1,17 +1,32 @@
 import { useParams } from "wouter";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ProductCard } from "@/components/product-card";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { ArrowLeft, Phone, Mail, Clock, MapPin } from "lucide-react";
 import { Link } from "wouter";
 import { useState } from "react";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import type { Business, Product } from "@shared/schema";
 
 export default function BusinessPage() {
   const { slug } = useParams();
   const [activeFilter, setActiveFilter] = useState("all");
+  const [isEnquiryDialogOpen, setIsEnquiryDialogOpen] = useState(false);
+  const [enquiryFormData, setEnquiryFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
 
   const { data: business, isLoading: businessLoading } = useQuery<Business>({
     queryKey: ["/api/businesses", slug],
@@ -21,6 +36,79 @@ export default function BusinessPage() {
     queryKey: ["/api/businesses", business?.id, "products"],
     enabled: !!business?.id,
   });
+
+  const businessEnquiryMutation = useMutation({
+    mutationFn: (enquiryData: any) => apiRequest("POST", "/api/enquiries", enquiryData),
+    onSuccess: () => {
+      toast({
+        title: "Success",
+        description: "Your enquiry has been submitted successfully!",
+      });
+      setIsEnquiryDialogOpen(false);
+      setEnquiryFormData({
+        name: "",
+        email: "",
+        phone: "",
+        message: "",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/enquiries"] });
+    },
+    onError: async (error: any) => {
+      let errorMessage = "Failed to submit enquiry. Please try again.";
+      try {
+        if (error.message) {
+          // Try to parse the error message which might contain JSON
+          const match = error.message.match(/\{.*\}/);
+          if (match) {
+            const errorData = JSON.parse(match[0]);
+            errorMessage = errorData.message || errorMessage;
+            if (errorData.details && errorData.details.length > 0) {
+              errorMessage += `: ${errorData.details[0].message || ""}`;
+            }
+          } else {
+            errorMessage = error.message;
+          }
+        }
+      } catch (e) {
+        // If parsing fails, use the original message
+        errorMessage = error.message || errorMessage;
+      }
+      toast({
+        title: "Error",
+        description: errorMessage,
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleBusinessEnquirySubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!enquiryFormData.name || !enquiryFormData.email || !enquiryFormData.phone) {
+      toast({
+        title: "Error",
+        description: "Please fill in all required fields",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!business) return;
+
+    const enquiryPayload: any = {
+      businessId: business.id,
+      name: enquiryFormData.name,
+      email: enquiryFormData.email,
+      phone: enquiryFormData.phone,
+      status: "pending",
+    };
+    
+    // Only include message if it's not empty
+    if (enquiryFormData.message && enquiryFormData.message.trim()) {
+      enquiryPayload.message = enquiryFormData.message;
+    }
+    
+    businessEnquiryMutation.mutate(enquiryPayload);
+  };
 
   if (businessLoading) {
     return (
@@ -94,10 +182,94 @@ export default function BusinessPage() {
                   <span>9:00 AM - 7:00 PM</span>
                 </div>
               </div>
-              <Button className="bg-primary text-primary-foreground hover:bg-primary/90" data-testid="contact-business">
-                <Phone className="mr-2" size={16} />
-                Contact Us
-              </Button>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Dialog open={isEnquiryDialogOpen} onOpenChange={setIsEnquiryDialogOpen}>
+                  <DialogTrigger asChild>
+                    <Button className="bg-primary text-primary-foreground hover:bg-primary/90" data-testid="enquire-now">
+                      Enquire Now
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="max-w-md">
+                    <DialogHeader>
+                      <DialogTitle>Business Enquiry Form</DialogTitle>
+                    </DialogHeader>
+                    <form onSubmit={handleBusinessEnquirySubmit} className="space-y-4">
+                      <div>
+                        <Label htmlFor="business-name">Name *</Label>
+                        <Input
+                          id="business-name"
+                          value={enquiryFormData.name}
+                          onChange={(e) => setEnquiryFormData({ ...enquiryFormData, name: e.target.value })}
+                          required
+                          placeholder="Your full name"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="business-email">Email *</Label>
+                        <Input
+                          id="business-email"
+                          type="email"
+                          value={enquiryFormData.email}
+                          onChange={(e) => setEnquiryFormData({ ...enquiryFormData, email: e.target.value })}
+                          required
+                          placeholder="your.email@example.com"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="business-phone">Phone *</Label>
+                        <Input
+                          id="business-phone"
+                          type="tel"
+                          value={enquiryFormData.phone}
+                          onChange={(e) => setEnquiryFormData({ ...enquiryFormData, phone: e.target.value })}
+                          required
+                          placeholder="+91 9876543210"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="business-message">Message</Label>
+                        <Textarea
+                          id="business-message"
+                          value={enquiryFormData.message}
+                          onChange={(e) => setEnquiryFormData({ ...enquiryFormData, message: e.target.value })}
+                          placeholder="Any additional information or questions about the business..."
+                          rows={4}
+                        />
+                      </div>
+                      <div className="flex justify-end space-x-4">
+                        <Button 
+                          type="button" 
+                          variant="outline" 
+                          onClick={() => setIsEnquiryDialogOpen(false)}
+                        >
+                          Cancel
+                        </Button>
+                        <Button 
+                          type="submit" 
+                          disabled={businessEnquiryMutation.isPending}
+                        >
+                          {businessEnquiryMutation.isPending ? "Submitting..." : "Submit Enquiry"}
+                        </Button>
+                      </div>
+                    </form>
+                  </DialogContent>
+                </Dialog>
+                
+                <Button 
+                  className="bg-secondary text-secondary-foreground hover:bg-secondary/90" 
+                  data-testid="contact-business"
+                  onClick={() => {
+                    const email = "vikertasale@gmail.com";
+                    const subject = encodeURIComponent(`Enquiry about ${business.name}`);
+                    const body = encodeURIComponent(`Hello,\n\nI am interested in learning more about ${business.name}.\n\nPlease contact me at your earliest convenience.\n\nThank you!`);
+                    const gmailUrl = `https://mail.google.com/mail/?view=cm&to=${email}&su=${subject}&body=${body}`;
+                    window.open(gmailUrl, '_blank');
+                  }}
+                >
+                  <Mail className="mr-2" size={16} />
+                  Contact Us
+                </Button>
+              </div>
             </div>
             <div className="lg:pl-8">
               <img 
@@ -144,7 +316,7 @@ export default function BusinessPage() {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {filteredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
+                <ProductCard key={product.id} product={product} businessId={business.id} />
               ))}
             </div>
           )}

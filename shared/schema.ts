@@ -37,6 +37,18 @@ export const products = pgTable("products", {
   createdAt: timestamp("created_at").notNull().default(sql`now()`),
 });
 
+export const enquiries = pgTable("enquiries", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  productId: varchar("product_id").references(() => products.id, { onDelete: "cascade" }), // Optional for business enquiries
+  businessId: varchar("business_id").notNull().references(() => businesses.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone").notNull(),
+  message: text("message"),
+  status: text("status").notNull().default("pending"), // pending, contacted, resolved
+  createdAt: timestamp("created_at").notNull().default(sql`now()`),
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
@@ -50,7 +62,20 @@ export const insertBusinessSchema = createInsertSchema(businesses).omit({
 export const insertProductSchema = createInsertSchema(products).omit({
   id: true,
   createdAt: true,
+}).extend({
+  imageUrl: z.string().nullable().optional(),
 });
+
+
+export const insertEnquirySchema = z.object({
+  productId: z.string().optional(),
+  businessId: z.string().min(1, "Business ID is required"),
+  name: z.string().min(1, "Name is required"),
+  email: z.string().email("Invalid email address").min(1, "Email is required"),
+  phone: z.string().min(1, "Phone is required"),
+  message: z.string().optional(),
+  status: z.string().optional().default("pending"),
+}).passthrough();
 
 export const loginSchema = z.object({
   username: z.string().min(1, "Username is required"),
@@ -63,4 +88,6 @@ export type InsertBusiness = z.infer<typeof insertBusinessSchema>;
 export type Business = typeof businesses.$inferSelect;
 export type InsertProduct = z.infer<typeof insertProductSchema>;
 export type Product = typeof products.$inferSelect;
+export type InsertEnquiry = z.infer<typeof insertEnquirySchema>;
+export type Enquiry = typeof enquiries.$inferSelect;
 export type LoginData = z.infer<typeof loginSchema>;
